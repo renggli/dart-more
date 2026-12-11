@@ -158,7 +158,7 @@ void main() {
       check(b.intersects(a)).equals(r != null);
     }
   });
-  test('union', () {
+  test('span', () {
     final fixtures = [
       (a: interval0to7, b: interval0to7, r: Interval<num>(0, 7)),
       (a: interval0to7, b: interval8to9, r: Interval<num>(0, 9)),
@@ -198,11 +198,82 @@ void main() {
       (a: interval5to5, b: interval5to5, r: Interval<num>(5, 5)),
     ];
     for (final (:a, :b, :r) in fixtures) {
-      check(a.union(b)).equals(r);
-      check(b.union(a)).equals(r);
       check(a.span(b)).equals(r);
       check(b.span(a)).equals(r);
     }
+  });
+  test('union', () {
+    for (final (a, b) in [
+      intervals,
+      intervals,
+    ].product().map((pair) => (pair.first, pair.last))) {
+      final expected = a.intersects(b)
+          ? [a.span(b)]
+          : (a.lower < b.lower ? [a, b] : [b, a]);
+      check(a.union(b)).deepEquals(expected);
+      check(b.union(a)).deepEquals(expected);
+      check(a.union(b)).deepEquals([a, b].unionAll());
+    }
+
+    bool intAdjacent(Interval<int> lower, Interval<int> upper) =>
+        lower.upper + 1 == upper.lower;
+
+    // Disjoint adjacent intervals merge symmetrically
+    check(Interval(1, 3).union(Interval(4, 6), adjacent: intAdjacent))
+        .deepEquals([Interval(1, 6)]);
+    check(Interval(4, 6).union(Interval(1, 3), adjacent: intAdjacent))
+        .deepEquals([Interval(1, 6)]);
+
+    // Disjoint non-adjacent intervals remain sorted
+    check(Interval(5, 7).union(Interval(1, 3), adjacent: intAdjacent))
+        .deepEquals([Interval(1, 3), Interval(5, 7)]);
+
+    // Intersecting intervals still merge even with exact-adjacency predicate
+    check(Interval(1, 4).union(Interval(3, 6), adjacent: intAdjacent))
+        .deepEquals([Interval(1, 6)]);
+    check(Interval(1, 3).union(Interval(3, 6), adjacent: intAdjacent))
+        .deepEquals([Interval(1, 6)]);
+
+    // DateTime tolerance
+    final d1 = DateTime.utc(2026, 1, 1);
+    final d2 = DateTime.utc(2026, 1, 3);
+    final d3 = DateTime.utc(2026, 1, 4);
+    final d4 = DateTime.utc(2026, 1, 6);
+    check(
+      Interval(d3, d4).union(
+        Interval(d1, d2),
+        adjacent: (a, b) =>
+            b.lower.difference(a.upper) <= const Duration(days: 1),
+      ),
+    ).deepEquals([Interval(d1, d4)]);
+  });
+  test('gap', () {
+    for (final (a, b) in [
+      intervals,
+      intervals,
+    ].product().map((pair) => (pair.first, pair.last))) {
+      final expected = a.intersects(b)
+          ? null
+          : (a.upper < b.lower
+                ? Interval<num>(a.upper, b.lower)
+                : Interval<num>(b.upper, a.lower));
+      check(a.gap(b)).equals(expected);
+      check(b.gap(a)).equals(expected);
+      check([a, b].gaps()).deepEquals([?expected]);
+    }
+
+    // Single-point and touching boundaries
+    check(Interval(5).gap(Interval(1))).equals(Interval(1, 5));
+    check(Interval(1, 3).gap(Interval(3, 5))).isNull;
+
+    bool intAdjacent(Interval<int> lower, Interval<int> upper) =>
+        lower.upper + 1 == upper.lower;
+
+    // Adjacent predicate suppresses gap symmetrically
+    check(Interval(1, 3).gap(Interval(4, 6), adjacent: intAdjacent)).isNull;
+    check(Interval(4, 6).gap(Interval(1, 3), adjacent: intAdjacent)).isNull;
+    check(Interval(5, 7).gap(Interval(1, 3), adjacent: intAdjacent))
+        .equals(Interval(3, 5));
   });
   test('difference', () {
     // Disjoint: returns [this]

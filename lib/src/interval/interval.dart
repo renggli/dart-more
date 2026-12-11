@@ -5,8 +5,8 @@ import '../collection/range.dart';
 /// A closed interval over a continuous ordering of type [T].
 ///
 /// Contrary to the [Range] collection, this object includes both the lower and
-/// upper endpoint and provides efficient means to compute the [intersection]
-/// and [union] between objects.
+/// upper endpoint and provides efficient means to compute the [intersection],
+/// [union], [span], [gap], and [difference] between objects.
 ///
 /// See https://en.wikipedia.org/wiki/Interval_(mathematics).
 @immutable
@@ -64,8 +64,26 @@ class Interval<T extends Comparable<Object?>> {
     return Interval<T>(newLower, newUpper);
   }
 
-  /// Returns the minimal interval enclosing this and [other] interval.
-  Interval<T> union(Interval<T> other) => span(other);
+  /// Returns the sorted list of one or two disjoint intervals covering the
+  /// union of this and [other] interval.
+  ///
+  /// If the intervals intersect, or if [adjacent] is provided and returns
+  /// `true` for the ordered disjoint pair `(lower, upper)`, returns a single
+  /// merged interval equal to [span]. Otherwise returns both intervals sorted
+  /// by [lower].
+  List<Interval<T>> union(
+    Interval<T> other, {
+    bool Function(Interval<T> lower, Interval<T> upper)? adjacent,
+  }) {
+    if (intersects(other)) return [span(other)];
+    final isBefore = upper.compareTo(other.lower) < 0;
+    final first = isBefore ? this : other;
+    final second = isBefore ? other : this;
+    if (adjacent != null && adjacent(first, second)) {
+      return [Interval<T>(first.lower, second.upper)];
+    }
+    return [first, second];
+  }
 
   /// Returns the minimal interval (convex hull) spanning this and [other]
   /// interval.
@@ -73,6 +91,23 @@ class Interval<T extends Comparable<Object?>> {
     lower.compareTo(other.lower) < 0 ? lower : other.lower,
     upper.compareTo(other.upper) > 0 ? upper : other.upper,
   );
+
+  /// Returns the closed interval representing the uncovered gap between this
+  /// and [other] interval, or `null` if they intersect or satisfy [adjacent].
+  ///
+  /// Follows the closed-endpoint convention of [difference], so the gap between
+  /// `1..3` and `5..7` is `3..5`.
+  Interval<T>? gap(
+    Interval<T> other, {
+    bool Function(Interval<T> lower, Interval<T> upper)? adjacent,
+  }) {
+    if (intersects(other)) return null;
+    final isBefore = upper.compareTo(other.lower) < 0;
+    final first = isBefore ? this : other;
+    final second = isBefore ? other : this;
+    if (adjacent != null && adjacent(first, second)) return null;
+    return Interval<T>(first.upper, second.lower);
+  }
 
   /// Returns the difference of this closed interval minus [other] interval as a
   /// list of zero, one, or two closed intervals.

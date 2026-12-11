@@ -715,14 +715,18 @@ graph TD
       final enclosesSub = a.encloses(Interval<num>(2, 4));
       final overlaps = a.intersects(b);
       final common = a.intersection(b);
-      final spanned = a.union(b);
+      final combined = a.union(b);
+      final spanned = a.span(b);
+      final gap = Interval<num>(1, 3).gap(Interval<num>(5, 7));
       final remaining = a.difference(b);
 
       check(has3).isTrue;
       check(enclosesSub).isTrue;
       check(overlaps).isTrue;
       check(common).equals(Interval<num>(4, 5));
+      check(combined).deepEquals([Interval<num>(1, 8)]);
       check(spanned).equals(Interval<num>(1, 8));
+      check(gap).equals(Interval<num>(3, 5));
       check(remaining).deepEquals([Interval<num>(1, 4)]);
 
       final tree = IntervalTree.fromIntervals<num>([
