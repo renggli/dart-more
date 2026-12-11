@@ -77,32 +77,6 @@ extension IntervalIterableExtension<T extends Comparable<Object?>>
     return result;
   }
 
-  /// Returns the sorted list of closed uncovered gaps between the intervals
-  /// produced by [unionAll].
-  ///
-  /// Follows the closed-endpoint convention of [Interval.gap] and
-  /// [Interval.difference], so a gap between `1..3` and `5..7` is returned as
-  /// `3..5`. Returns an empty list if fewer than two disjoint intervals remain
-  /// after merging.
-  ///
-  /// ```dart
-  /// final missing = [
-  ///   Interval(1, 3),
-  ///   Interval(5, 7),
-  ///   Interval(2, 4),
-  /// ].gaps();
-  /// // [Interval(4, 5)]
-  /// ```
-  List<Interval<T>> gaps({
-    bool Function(Interval<T> lower, Interval<T> upper)? adjacent,
-  }) {
-    final merged = unionAll(adjacent: adjacent);
-    return [
-      for (var i = 1; i < merged.length; i++)
-        Interval<T>(merged[i - 1].upper, merged[i].lower),
-    ];
-  }
-
   /// Returns the sorted list of disjoint closed intervals obtained by
   /// subtracting all intervals in [other] from this iterable.
   ///

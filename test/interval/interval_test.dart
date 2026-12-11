@@ -247,34 +247,6 @@ void main() {
       ),
     ).deepEquals([Interval(d1, d4)]);
   });
-  test('gap', () {
-    for (final (a, b) in [
-      intervals,
-      intervals,
-    ].product().map((pair) => (pair.first, pair.last))) {
-      final expected = a.intersects(b)
-          ? null
-          : (a.upper < b.lower
-                ? Interval<num>(a.upper, b.lower)
-                : Interval<num>(b.upper, a.lower));
-      check(a.gap(b)).equals(expected);
-      check(b.gap(a)).equals(expected);
-      check([a, b].gaps()).deepEquals([?expected]);
-    }
-
-    // Single-point and touching boundaries
-    check(Interval(5).gap(Interval(1))).equals(Interval(1, 5));
-    check(Interval(1, 3).gap(Interval(3, 5))).isNull;
-
-    bool intAdjacent(Interval<int> lower, Interval<int> upper) =>
-        lower.upper + 1 == upper.lower;
-
-    // Adjacent predicate suppresses gap symmetrically
-    check(Interval(1, 3).gap(Interval(4, 6), adjacent: intAdjacent)).isNull;
-    check(Interval(4, 6).gap(Interval(1, 3), adjacent: intAdjacent)).isNull;
-    check(Interval(5, 7).gap(Interval(1, 3), adjacent: intAdjacent))
-        .equals(Interval(3, 5));
-  });
   test('difference', () {
     // Disjoint: returns [this]
     check(Interval(1, 3).difference(Interval(5, 7)))

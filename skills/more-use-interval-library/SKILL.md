@@ -1,6 +1,6 @@
 ---
 name: more-use-interval-library
-description: "Closed intervals and 1D range queries in package:more/interval.dart: Interval<T> set algebra (intersection, union, span, gap, difference), Iterable<Interval<T>> aggregates (unionAll, intersectionAll, spanAll, gaps, differenceAll), and IntervalTree<K, V> point-stabbing and overlap queries. Use when representing closed 1D ranges (numbers, DateTimes, Comparable values) or indexing many intervals for fast point/overlap lookups. Don't use for 2D/nD bounding boxes (use RTree in more-use-collection-library) or discrete stepped numeric sequences (use Range in more-use-collection-library)."
+description: "Closed intervals and 1D range queries in package:more/interval.dart: Interval<T> set algebra (intersection, union, span, difference), Iterable<Interval<T>> aggregates (unionAll, intersectionAll, spanAll, differenceAll), and IntervalTree<K, V> point-stabbing and overlap queries. Use when representing closed 1D ranges (numbers, DateTimes, Comparable values) or indexing many intervals for fast point/overlap lookups. Don't use for 2D/nD bounding boxes (use RTree in more-use-collection-library) or discrete stepped numeric sequences (use Range in more-use-collection-library)."
 ---
 
 # MoreDart Interval Library (`package:more/interval.dart`)
@@ -29,7 +29,6 @@ final overlaps = a.intersects(b); // true
 final common = a.intersection(b); // Interval(4, 5) (or null if disjoint)
 final combined = a.union(b); // [Interval(1, 8)] (1 or 2 disjoint intervals)
 final spanned = a.span(b); // Interval(1, 8) (smallest enclosing interval)
-final gap = Interval<num>(1, 3).gap(Interval<num>(5, 7)); // Interval(3, 5)
 final remaining = a.difference(b); // [Interval(1, 4)] (0, 1, or 2 intervals)
 
 // Multi-interval operations

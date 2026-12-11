@@ -12,9 +12,8 @@
 - Make `minSafeInteger` and `maxSafeInteger` `const` with exact 64-bit bounds on VM and IEEE-754 safe integer bounds on JavaScript.
 - Widen `Comparable<Object?>` bounds across `comparator` and `interval` APIs, and cache `IntervalTree` bounds for faster queries.
 - Interval library improvements and breaking changes:
-  - Add `Interval.gap` for computing the closed uncovered gap between two intervals.
   - Return `List<Interval<T>>` (disjoint set union) with an optional `adjacent` predicate from `Interval.union` (use `Interval.span` for the single-interval convex hull).
-  - Export `IntervalIterableExtension` (`unionAll`, `intersectionAll`, `spanAll`, `gaps`, `differenceAll`) for multi-interval operations with optional `adjacent` predicates.
+  - Export `IntervalIterableExtension` (`unionAll`, `intersectionAll`, `spanAll`, `differenceAll`) for multi-interval operations with optional `adjacent` predicates.
 - Fix numerical stability, overflow, parsing, and IEEE-754 edge cases across `Fraction`, `Complex`, `Quaternion`, number printers, math, and temporal utilities.
 - Fix edge cases and performance issues across `async`, `cache`, `char_matcher`, `collection`, `comparator`, `functional`, and `tuple` libraries.
 

@@ -6,7 +6,7 @@ import '../collection/range.dart';
 ///
 /// Contrary to the [Range] collection, this object includes both the lower and
 /// upper endpoint and provides efficient means to compute the [intersection],
-/// [union], [span], [gap], and [difference] between objects.
+/// [union], [span], and [difference] between objects.
 ///
 /// See https://en.wikipedia.org/wiki/Interval_(mathematics).
 @immutable
@@ -91,23 +91,6 @@ class Interval<T extends Comparable<Object?>> {
     lower.compareTo(other.lower) < 0 ? lower : other.lower,
     upper.compareTo(other.upper) > 0 ? upper : other.upper,
   );
-
-  /// Returns the closed interval representing the uncovered gap between this
-  /// and [other] interval, or `null` if they intersect or satisfy [adjacent].
-  ///
-  /// Follows the closed-endpoint convention of [difference], so the gap between
-  /// `1..3` and `5..7` is `3..5`.
-  Interval<T>? gap(
-    Interval<T> other, {
-    bool Function(Interval<T> lower, Interval<T> upper)? adjacent,
-  }) {
-    if (intersects(other)) return null;
-    final isBefore = upper.compareTo(other.lower) < 0;
-    final first = isBefore ? this : other;
-    final second = isBefore ? other : this;
-    if (adjacent != null && adjacent(first, second)) return null;
-    return Interval<T>(first.upper, second.lower);
-  }
 
   /// Returns the difference of this closed interval minus [other] interval as a
   /// list of zero, one, or two closed intervals.
