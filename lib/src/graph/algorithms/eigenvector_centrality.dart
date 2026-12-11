@@ -2,6 +2,7 @@ import 'dart:math' as math;
 
 import '../strategy.dart';
 
+/// {@template more.graph.eigenvector_centrality}
 /// Computes the eigenvector centrality of all [vertices] using power iteration.
 ///
 /// In each iteration, vertex scores are updated via incoming edges:
@@ -9,13 +10,14 @@ import '../strategy.dart';
 /// and normalized by the Euclidean norm. Consecutive iterations are blended
 /// to prevent periodic oscillation on bipartite graphs.
 ///
-/// - [successorsOf] returns the outgoing neighbours of a vertex.
-/// - [predecessorsOf] returns the incoming neighbours of a vertex. If omitted,
-///   predecessors are automatically derived from [successorsOf].
 /// - [edgeWeight] returns the weight of an edge from `source` to `target`.
 ///   If omitted, a default weight of `1.0` is used.
 /// - [maxIterations] is the maximum number of power iterations (default: 100).
 /// - [tolerance] is the convergence threshold for L1 delta (default: 1e-6).
+/// {@endtemplate}
+/// - [successorsOf] returns the outgoing neighbours of a vertex.
+/// - [predecessorsOf] returns the incoming neighbours of a vertex. If omitted,
+///   predecessors are automatically derived from [successorsOf].
 Map<V, double> eigenvectorCentrality<V>({
   required Iterable<V> vertices,
   required Iterable<V> Function(V vertex) successorsOf,

@@ -180,9 +180,8 @@ void main() {
           .unorderedEquals([Subsystem.functional]);
     });
 
-    test('interval depends only on collection', () {
-      check(reachedSubsystems(Subsystem.interval))
-          .unorderedEquals([Subsystem.collection]);
+    test('interval is completely self-contained', () {
+      check(reachedSubsystems(Subsystem.interval)).isEmpty;
     });
 
     test('temporal depends only on collection and interval', () {

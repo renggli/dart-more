@@ -46,6 +46,7 @@ final class StressLayout<V> extends GraphLayout<V> {
   /// Pseudo-random seed used for initial placement fallback.
   final int seed;
 
+  /// @nodoc
   @override
   LayoutResult<V> layoutComponent(LayoutInput<V> input) {
     final list = input.vertices;

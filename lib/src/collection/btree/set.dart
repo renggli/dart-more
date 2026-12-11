@@ -6,7 +6,7 @@ part of '../btree.dart';
 /// doubly-linked leaf nodes, while internal nodes store routing keys and subtree
 /// element counts.
 ///
-/// ### Advantages over [SplayTreeSet], `SortedList`, and [List]
+/// ### Advantages over [SplayTreeSet], [SortedList], and [List]
 ///
 /// - **vs. [SplayTreeSet]**: Delivers `O(log n)` positional rank/select
 ///   ([elementAt], [indexOf], [removeAt]) instead of `O(n)` scans, and `O(1)`
@@ -15,22 +15,16 @@ part of '../btree.dart';
 ///   single-element lookups remain comparable and mutations trade slightly higher
 ///   constant-factor array shifts for shallower `O(log_B n)` tree height and
 ///   fewer heap allocations.
-/// - **vs. `SortedList`**: Supports `O(log n)` insertions and removals instead
+/// - **vs. [SortedList]**: Supports `O(log n)` insertions and removals instead
 ///   of `O(n)` contiguous list shifts, making bulk construction and mutations
 ///   much faster while retaining `O(log n)` positional access and binary search
-///   (`SortedList` remains faster for static `O(1)` indexing and iteration).
+///   ([SortedList] remains faster for static `O(1)` indexing and iteration).
 /// - **vs. [List]**: Maintains elements in sorted order automatically on
 ///   insertion with `O(log n)` membership checks, range queries, and neighbor
 ///   searches ([floor], [ceiling]), whereas an unsorted [List] requires `O(n)`
 ///   linear scan or `O(n log n)` full re-sorting.
 ///
-/// ### Sizing [minEntries] and [maxEntries]
-///
-/// - [maxEntries] (`M`) defines the maximum number of elements in a leaf node
-///   and children in an internal node before splitting (`M >= 4`).
-/// - [minEntries] (`m`) defines the underflow threshold (`2 <= m <= M ~/ 2`).
-/// - Default values (`minEntries = 16`, `maxEntries = 32`) balance CPU cache
-///   locality and intra-node array shifting for general in-memory workloads.
+/// {@macro more.collection.btree.sizing}
 ///
 /// ```dart
 /// final set = BTreeSet<int>.of([30, 10, 20, 40]);

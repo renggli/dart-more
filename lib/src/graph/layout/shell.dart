@@ -66,6 +66,7 @@ class ShellLayout<V> extends GraphLayout<V> {
   @override
   bool get packDisconnectedComponents => false;
 
+  /// @nodoc
   @override
   LayoutResult<V> layoutComponent(LayoutInput<V> input) {
     final sizes = <V, LayoutSize>{

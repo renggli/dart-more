@@ -1,12 +1,14 @@
 import '../strategy.dart';
 import 'dinic_max_flow.dart';
 
+/// {@template more.graph.edge_connectivity}
 /// Computes the edge connectivity of a graph or between [source] and [target].
 ///
 /// Edge connectivity is the minimum number of edges whose removal disconnects
 /// the graph (or disconnects [source] from [target]).
 ///
 /// Uses unit max flow via Dinic's algorithm.
+/// {@endtemplate}
 int edgeConnectivity<V>({
   required Iterable<V> vertices,
   required Iterable<V> Function(V vertex) successorsOf,
@@ -80,6 +82,7 @@ int edgeConnectivity<V>({
 
 typedef _SplitNode<V> = (V, bool);
 
+/// {@template more.graph.vertex_connectivity}
 /// Computes vertex connectivity of a graph or between [source] and [target].
 ///
 /// Vertex connectivity is the minimum number of vertices whose removal
@@ -87,6 +90,7 @@ typedef _SplitNode<V> = (V, bool);
 ///
 /// Uses vertex splitting `v -> (v_in, v_out)` with unit capacity internal edges
 /// and Dinic's max-flow algorithm.
+/// {@endtemplate}
 int vertexConnectivity<V>({
   required Iterable<V> vertices,
   required Iterable<V> Function(V vertex) successorsOf,

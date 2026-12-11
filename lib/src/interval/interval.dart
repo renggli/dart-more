@@ -1,6 +1,7 @@
-import 'package:meta/meta.dart';
+/// @docImport '../collection/range.dart';
+library;
 
-import '../collection/range.dart';
+import 'package:meta/meta.dart';
 
 /// A closed interval over a continuous ordering of type [T].
 ///

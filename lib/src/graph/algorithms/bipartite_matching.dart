@@ -34,13 +34,15 @@ Map<V, bool> _twoColor<V>({
   return colors;
 }
 
+/// {@template more.graph.bipartite_matching}
 /// Computes the maximum bipartite matching of an undirected bipartite graph
 /// using the Hopcroft–Karp algorithm (O(E * sqrt(V))).
 ///
-/// Throws [ArgumentError] if the graph is not bipartite.
-///
 /// Returns a map representing matched pairs (each matched edge appears as
 /// `u -> v` and `v -> u`).
+/// {@endtemplate}
+///
+/// Throws [ArgumentError] if the graph is not bipartite.
 Map<V, V> bipartiteMatching<V>({
   required Iterable<V> vertices,
   required Iterable<V> Function(V vertex) neighboursOf,
@@ -218,6 +220,7 @@ Set<V> bipartiteMinimumVertexCover<V>({
   return cover;
 }
 
+/// {@template more.graph.weighted_bipartite_matching}
 /// Computes the maximum weight bipartite matching of an undirected bipartite
 /// graph.
 ///
@@ -226,10 +229,11 @@ Set<V> bipartiteMinimumVertexCover<V>({
 /// If [maximumWeight] is `false`, finds a matching that minimizes total weight
 /// among maximum cardinality matchings.
 ///
-/// Throws [ArgumentError] if the graph is not bipartite.
-///
 /// Returns a map representing matched pairs (each matched edge appears as
 /// `u -> v` and `v -> u`).
+/// {@endtemplate}
+///
+/// Throws [ArgumentError] if the graph is not bipartite.
 Map<V, V> weightedBipartiteMatching<V>({
   required Iterable<V> vertices,
   required Iterable<V> Function(V vertex) neighboursOf,

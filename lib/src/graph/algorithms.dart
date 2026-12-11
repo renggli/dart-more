@@ -245,8 +245,7 @@ extension AlgorithmsGraphExtension<V, E> on Graph<V, E> {
     return result;
   }
 
-  /// Returns the strongly connected components in this directed graph. The
-  /// implementation uses Tarjan's algorithm and runs in linear time.
+  /// {@macro more.graph.strongly_connected}
   Iterable<Set<V>> stronglyConnected({StorageStrategy<V>? vertexStrategy}) {
     GraphError.checkDirected(this);
     return tarjan_strongly_connected.tarjanStronglyConnected<V>(
@@ -256,8 +255,7 @@ extension AlgorithmsGraphExtension<V, E> on Graph<V, E> {
     );
   }
 
-  /// Returns the maximal cliques in this undirected graph. The implementation
-  /// uses the Bron–Kerbosch algorithm and runs in exponential time.
+  /// {@macro more.graph.bron_kerbosch_cliques}
   Iterable<Set<V>> findCliques({StorageStrategy<V>? vertexStrategy}) {
     GraphError.checkNotDirected(this);
     return bron_kerbosch_cliques.bronKerboschCliques<V>(
@@ -267,7 +265,7 @@ extension AlgorithmsGraphExtension<V, E> on Graph<V, E> {
     );
   }
 
-  /// Computes the coloring of the graph.
+  /// {@macro more.graph.vertex_coloring}
   Map<V, int> vertexColoring({StorageStrategy<V>? vertexStrategy}) =>
       vertex_coloring.vertexColoring<V>(
         vertices: vertices,
@@ -275,7 +273,7 @@ extension AlgorithmsGraphExtension<V, E> on Graph<V, E> {
         vertexStrategy: vertexStrategy ?? this.vertexStrategy,
       );
 
-  /// Checks if the graph is bipartite.
+  /// {@macro more.graph.is_bipartite}
   bool isBipartite({StorageStrategy<V>? vertexStrategy}) =>
       bipartite_check.isBipartite<V>(
         vertices: vertices,
@@ -283,7 +281,7 @@ extension AlgorithmsGraphExtension<V, E> on Graph<V, E> {
         vertexStrategy: vertexStrategy ?? this.vertexStrategy,
       );
 
-  /// Returns a 2-coloring of this graph if bipartite, or `null` otherwise.
+  /// {@macro more.graph.bipartite_coloring}
   Map<V, bool>? bipartiteColoring({StorageStrategy<V>? vertexStrategy}) =>
       bipartite_check.bipartiteColoring<V>(
         vertices: vertices,
@@ -291,7 +289,7 @@ extension AlgorithmsGraphExtension<V, E> on Graph<V, E> {
         vertexStrategy: vertexStrategy ?? this.vertexStrategy,
       );
 
-  /// Checks if the directed graph has a cycle.
+  /// {@macro more.graph.has_cycle}
   bool hasCycle({StorageStrategy<V>? vertexStrategy}) {
     GraphError.checkDirected(this);
     return cycle_check.hasCycle<V>(
@@ -301,7 +299,7 @@ extension AlgorithmsGraphExtension<V, E> on Graph<V, E> {
     );
   }
 
-  /// Checks if this graph has an Eulerian circuit.
+  /// {@macro more.graph.has_eulerian_circuit}
   bool hasEulerianCircuit({StorageStrategy<V>? vertexStrategy}) =>
       eulerian.hasEulerianCircuit<V, E>(
         vertices: vertices,
@@ -314,7 +312,7 @@ extension AlgorithmsGraphExtension<V, E> on Graph<V, E> {
         vertexStrategy: vertexStrategy ?? this.vertexStrategy,
       );
 
-  /// Checks if this graph has an Eulerian path.
+  /// {@macro more.graph.has_eulerian_path}
   bool hasEulerianPath({StorageStrategy<V>? vertexStrategy}) =>
       eulerian.hasEulerianPath<V, E>(
         vertices: vertices,
@@ -327,8 +325,7 @@ extension AlgorithmsGraphExtension<V, E> on Graph<V, E> {
         vertexStrategy: vertexStrategy ?? this.vertexStrategy,
       );
 
-  /// Finds an Eulerian path or circuit in this graph using Hierholzer's
-  /// algorithm.
+  /// {@macro more.graph.find_eulerian_path}
   ///
   /// If [circuit] is `true`, only an Eulerian circuit is searched for.
   Path<V, E>? findEulerianPath({
@@ -346,8 +343,7 @@ extension AlgorithmsGraphExtension<V, E> on Graph<V, E> {
     vertexStrategy: vertexStrategy ?? this.vertexStrategy,
   );
 
-  /// Checks if this graph has a Hamiltonian circuit (a cycle visiting every
-  /// vertex exactly once).
+  /// {@macro more.graph.has_hamiltonian_circuit}
   bool hasHamiltonianCircuit({
     StorageStrategy<V>? vertexStrategy,
     int maxSteps = 50000,
@@ -359,8 +355,7 @@ extension AlgorithmsGraphExtension<V, E> on Graph<V, E> {
     maxSteps: maxSteps,
   );
 
-  /// Checks if this graph has a Hamiltonian path (a path visiting every vertex
-  /// exactly once).
+  /// {@macro more.graph.has_hamiltonian_path}
   bool hasHamiltonianPath({
     StorageStrategy<V>? vertexStrategy,
     int maxSteps = 50000,
@@ -372,7 +367,7 @@ extension AlgorithmsGraphExtension<V, E> on Graph<V, E> {
     maxSteps: maxSteps,
   );
 
-  /// Finds a Hamiltonian path or circuit in this graph.
+  /// {@macro more.graph.find_hamiltonian_path}
   ///
   /// If [circuit] is `true`, only a Hamiltonian circuit is searched for.
   Path<V, E>? findHamiltonianPath({
@@ -388,7 +383,7 @@ extension AlgorithmsGraphExtension<V, E> on Graph<V, E> {
     maxSteps: maxSteps,
   );
 
-  /// Returns the articulation points (cut vertices) of this undirected graph.
+  /// {@macro more.graph.articulation_points}
   Set<V> articulationPoints({StorageStrategy<V>? vertexStrategy}) {
     GraphError.checkNotDirected(this);
     return biconnected.articulationPoints<V>(
@@ -438,28 +433,14 @@ extension AlgorithmsGraphExtension<V, E> on Graph<V, E> {
     });
   }
 
-  /// Returns the density of this graph.
-  ///
-  /// For a directed graph with `|V|` vertices and `|E|` edges, density is
-  /// `|E| / (|V| * (|V| - 1))`.
-  /// For an undirected graph, density is `2 * |E_u| / (|V| * (|V| - 1))` where
-  /// `|E_u|` is the number of undirected edges (excluding self-loops).
-  ///
-  /// Returns `0.0` if `|V| < 2`.
+  /// {@macro more.graph.density}
   double density() => structural_metrics.graphDensity<V>(
     vertices: vertices,
     successorsOf: successorsOf,
     isDirected: isDirected,
   );
 
-  /// Returns the local clustering coefficient of [vertex].
-  ///
-  /// For undirected graphs, this is the ratio of edges between neighbours of
-  /// [vertex] to the maximum possible edges between them:
-  /// `2 * e / (k * (k - 1))` where `k` is the number of distinct neighbours
-  /// and `e` is the number of undirected edges between those neighbours.
-  ///
-  /// Returns `0.0` if [vertex] has fewer than 2 neighbours.
+  /// {@macro more.graph.local_clustering_coefficient}
   double localClusteringCoefficient(
     V vertex, {
     StorageStrategy<V>? vertexStrategy,
@@ -471,10 +452,7 @@ extension AlgorithmsGraphExtension<V, E> on Graph<V, E> {
     vertexStrategy: vertexStrategy ?? this.vertexStrategy,
   );
 
-  /// Returns the average clustering coefficient across all vertices in the
-  /// graph.
-  ///
-  /// Returns `0.0` if the graph has no vertices.
+  /// {@macro more.graph.average_clustering_coefficient}
   double averageClusteringCoefficient({StorageStrategy<V>? vertexStrategy}) =>
       structural_metrics.averageClusteringCoefficient<V>(
         vertices: vertices,
@@ -484,10 +462,7 @@ extension AlgorithmsGraphExtension<V, E> on Graph<V, E> {
         vertexStrategy: vertexStrategy ?? this.vertexStrategy,
       );
 
-  /// Returns the transitivity (global clustering coefficient) of the graph.
-  ///
-  /// Transitivity is defined as `3 * triangles / connected_triplets`.
-  /// Returns `0.0` if there are no connected triplets.
+  /// {@macro more.graph.transitivity}
   double transitivity({StorageStrategy<V>? vertexStrategy}) =>
       structural_metrics.graphTransitivity<V>(
         vertices: vertices,
@@ -495,10 +470,7 @@ extension AlgorithmsGraphExtension<V, E> on Graph<V, E> {
         vertexStrategy: vertexStrategy ?? this.vertexStrategy,
       );
 
-  /// Returns the degree assortativity coefficient of this graph.
-  ///
-  /// Returns [double.nan] if the graph has no edges or if degree variance is
-  /// zero.
+  /// {@macro more.graph.degree_assortativity}
   double degreeAssortativity({StorageStrategy<V>? vertexStrategy}) =>
       structural_metrics.degreeAssortativity<V>(
         vertices: vertices,
@@ -508,7 +480,7 @@ extension AlgorithmsGraphExtension<V, E> on Graph<V, E> {
         vertexStrategy: vertexStrategy ?? this.vertexStrategy,
       );
 
-  /// Computes the degree centrality of all vertices in this graph.
+  /// {@macro more.graph.degree_centrality}
   Map<V, double> degreeCentrality({StorageStrategy<V>? vertexStrategy}) =>
       structural_metrics.degreeCentrality<V>(
         vertices: vertices,
@@ -532,7 +504,7 @@ extension AlgorithmsGraphExtension<V, E> on Graph<V, E> {
         vertexStrategy: vertexStrategy ?? this.vertexStrategy,
       );
 
-  /// Computes the betweenness centrality of all vertices in this graph.
+  /// {@macro more.graph.betweenness_centrality}
   Map<V, double> betweennessCentrality({
     bool normalized = true,
     StorageStrategy<V>? vertexStrategy,
@@ -544,7 +516,7 @@ extension AlgorithmsGraphExtension<V, E> on Graph<V, E> {
     vertexStrategy: vertexStrategy ?? this.vertexStrategy,
   );
 
-  /// Computes the PageRank of all vertices in this graph.
+  /// {@macro more.graph.page_rank}
   Map<V, double> pageRank({
     double damping = 0.85,
     double tolerance = 1e-6,
@@ -578,8 +550,7 @@ extension AlgorithmsGraphExtension<V, E> on Graph<V, E> {
     return result;
   }
 
-  /// Computes the eigenvector centrality of all vertices in this graph using
-  /// power iteration.
+  /// {@macro more.graph.eigenvector_centrality}
   Map<V, double> eigenvectorCentrality({
     num Function(V source, V target)? edgeWeight,
     int maxIterations = 100,
@@ -595,8 +566,9 @@ extension AlgorithmsGraphExtension<V, E> on Graph<V, E> {
     vertexStrategy: vertexStrategy ?? this.vertexStrategy,
   );
 
-  /// Computes the maximum bipartite matching of this undirected bipartite
-  /// graph.
+  /// {@macro more.graph.bipartite_matching}
+  ///
+  /// Throws a [GraphError] if this graph is directed or not bipartite.
   Map<V, V> bipartiteMatching({StorageStrategy<V>? vertexStrategy}) {
     GraphError.checkNotDirected(this);
     try {
@@ -610,15 +582,12 @@ extension AlgorithmsGraphExtension<V, E> on Graph<V, E> {
     }
   }
 
-  /// Computes the maximum weight bipartite matching of this undirected
-  /// bipartite graph.
+  /// {@macro more.graph.weighted_bipartite_matching}
   ///
   /// - [edgeWeight] returns the weight of an edge between two vertices. If
   ///   omitted, the numeric edge value or a weight of `1` is used.
-  /// - If [maximumWeight] is `true`, finds a matching that maximizes total
-  ///   weight.
-  /// - If [maximumWeight] is `false`, finds a matching that minimizes total
-  ///   weight among maximum cardinality matchings.
+  ///
+  /// Throws a [GraphError] if this graph is directed or not bipartite.
   Map<V, V> weightedBipartiteMatching({
     num Function(V source, V target)? edgeWeight,
     bool maximumWeight = true,
@@ -638,10 +607,7 @@ extension AlgorithmsGraphExtension<V, E> on Graph<V, E> {
     }
   }
 
-  /// Computes a maximum cardinality matching of this undirected graph using
-  /// Edmonds' Blossom algorithm.
-  ///
-  /// Works on general undirected graphs, including non-bipartite graphs.
+  /// {@macro more.graph.maximum_matching}
   Map<V, V> maximumMatching({StorageStrategy<V>? vertexStrategy}) {
     GraphError.checkNotDirected(this);
     return blossom_matching.maximumMatching<V>(
@@ -651,9 +617,7 @@ extension AlgorithmsGraphExtension<V, E> on Graph<V, E> {
     );
   }
 
-  /// Computes the minimum vertex cover of this undirected graph.
-  ///
-  /// If [approximate] is `true`, uses a 2-approximation algorithm.
+  /// {@macro more.graph.minimum_vertex_cover}
   Set<V> minimumVertexCover({
     bool approximate = false,
     StorageStrategy<V>? vertexStrategy,
@@ -667,9 +631,7 @@ extension AlgorithmsGraphExtension<V, E> on Graph<V, E> {
     );
   }
 
-  /// Computes the maximum independent set of this undirected graph.
-  ///
-  /// If [approximate] is `true`, uses a greedy minimum-degree heuristic.
+  /// {@macro more.graph.maximum_independent_set}
   Set<V> maximumIndependentSet({
     bool approximate = false,
     StorageStrategy<V>? vertexStrategy,
@@ -683,7 +645,7 @@ extension AlgorithmsGraphExtension<V, E> on Graph<V, E> {
     );
   }
 
-  /// Computes the core numbers of all vertices in this undirected graph.
+  /// {@macro more.graph.core_numbers}
   Map<V, int> coreNumbers({StorageStrategy<V>? vertexStrategy}) {
     GraphError.checkNotDirected(this);
     return k_core.coreNumbers<V>(
@@ -717,8 +679,7 @@ extension AlgorithmsGraphExtension<V, E> on Graph<V, E> {
     return sub;
   }
 
-  /// Computes the edge connectivity of this graph (or between [source] and
-  /// [target]).
+  /// {@macro more.graph.edge_connectivity}
   int edgeConnectivity({
     V? source,
     V? target,
@@ -733,8 +694,7 @@ extension AlgorithmsGraphExtension<V, E> on Graph<V, E> {
     vertexStrategy: vertexStrategy ?? this.vertexStrategy,
   );
 
-  /// Computes the vertex connectivity of this graph (or between [source] and
-  /// [target]).
+  /// {@macro more.graph.vertex_connectivity}
   int vertexConnectivity({
     V? source,
     V? target,
@@ -749,8 +709,7 @@ extension AlgorithmsGraphExtension<V, E> on Graph<V, E> {
     vertexStrategy: vertexStrategy ?? this.vertexStrategy,
   );
 
-  /// Computes the Newman–Girvan modularity of a given partition of
-  /// [communities] in this graph.
+  /// {@macro more.graph.modularity}
   double modularity(
     Iterable<Set<V>> communities, {
     num Function(V source, V target)? edgeWeight,
@@ -764,8 +723,7 @@ extension AlgorithmsGraphExtension<V, E> on Graph<V, E> {
     vertexStrategy: vertexStrategy ?? this.vertexStrategy,
   );
 
-  /// Detects communities in this undirected graph using the asynchronous label
-  /// propagation algorithm (LPA).
+  /// {@macro more.graph.label_propagation_communities}
   Iterable<Set<V>> labelPropagationCommunities({
     num Function(V source, V target)? edgeWeight,
     int maxIterations = 100,
@@ -783,8 +741,7 @@ extension AlgorithmsGraphExtension<V, E> on Graph<V, E> {
     );
   }
 
-  /// Detects communities in this undirected graph by maximizing modularity
-  /// using the Louvain algorithm.
+  /// {@macro more.graph.louvain_communities}
   Iterable<Set<V>> louvainCommunities({
     num Function(V source, V target)? edgeWeight,
     double resolution = 1.0,
@@ -800,8 +757,7 @@ extension AlgorithmsGraphExtension<V, E> on Graph<V, E> {
     );
   }
 
-  /// Checks if this undirected graph is planar using the Left–Right planarity
-  /// test.
+  /// {@macro more.graph.is_planar}
   bool isPlanar({StorageStrategy<V>? vertexStrategy}) {
     GraphError.checkNotDirected(this);
     return planarity.isPlanar<V>(
@@ -918,7 +874,7 @@ extension AlgorithmsGraphExtension<V, E> on Graph<V, E> {
     vertexStrategy: vertexStrategy,
   ).periphery;
 
-  /// Computes a dominating set for this graph using a greedy approximation.
+  /// {@macro more.graph.dominating_set}
   Set<V> dominatingSet({StorageStrategy<V>? vertexStrategy}) =>
       dominating_set.dominatingSet<V>(
         vertices: vertices,
@@ -926,7 +882,7 @@ extension AlgorithmsGraphExtension<V, E> on Graph<V, E> {
         vertexStrategy: vertexStrategy ?? this.vertexStrategy,
       );
 
-  /// Computes Katz centrality scores for all vertices.
+  /// {@macro more.graph.katz_centrality}
   Map<V, double> katzCentrality({
     double alpha = 0.1,
     double beta = 1.0,
@@ -943,7 +899,7 @@ extension AlgorithmsGraphExtension<V, E> on Graph<V, E> {
     vertexStrategy: vertexStrategy ?? this.vertexStrategy,
   );
 
-  /// Computes Kleinberg's HITS authority and hub centrality scores.
+  /// {@macro more.graph.hits}
   ({Map<V, double> authorities, Map<V, double> hubs}) hits({
     int maxIterations = 100,
     double tolerance = 1e-6,
@@ -957,8 +913,7 @@ extension AlgorithmsGraphExtension<V, E> on Graph<V, E> {
     vertexStrategy: vertexStrategy ?? this.vertexStrategy,
   );
 
-  /// Computes an approximate Traveling Salesperson Tour using Nearest Neighbor
-  /// and 2-opt local search.
+  /// {@macro more.graph.tsp_heuristic}
   Path<V, num>? tspHeuristic({
     num Function(V source, V target)? edgeCost,
     V? startVertex,

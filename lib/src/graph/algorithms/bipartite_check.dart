@@ -1,5 +1,6 @@
 import '../strategy.dart';
 
+/// {@template more.graph.is_bipartite}
 /// Checks if a graph is bipartite.
 ///
 /// A graph is bipartite if the vertices can be divided into two disjoint and
@@ -11,6 +12,7 @@ import '../strategy.dart';
 /// handles disconnected graphs by iterating through all vertices.
 ///
 /// See https://en.wikipedia.org/wiki/Bipartite_graph.
+/// {@endtemplate}
 bool isBipartite<V>({
   required Iterable<V> vertices,
   Iterable<V> Function(V vertex)? neighboursOf,
@@ -25,10 +27,12 @@ bool isBipartite<V>({
     ) !=
     null;
 
+/// {@template more.graph.bipartite_coloring}
 /// Computes a 2-coloring of a bipartite graph, or returns `null` if the graph
 /// is not bipartite.
 ///
 /// The returned map assigns each vertex to a boolean partition (`true` or `false`).
+/// {@endtemplate}
 Map<V, bool>? bipartiteColoring<V>({
   required Iterable<V> vertices,
   Iterable<V> Function(V vertex)? neighboursOf,

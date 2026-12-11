@@ -3,10 +3,12 @@ import '../errors.dart';
 import '../path.dart';
 import '../strategy.dart';
 
+/// {@template more.graph.tsp_heuristic}
 /// Computes a Traveling Salesperson Tour heuristic using Nearest Neighbor followed
 /// by 2-opt local search.
 ///
 /// See https://en.wikipedia.org/wiki/2-opt.
+/// {@endtemplate}
 Path<V, num>? tspHeuristic<V>({
   required Iterable<V> vertices,
   required num Function(V source, V target) edgeCost,

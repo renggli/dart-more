@@ -1,3 +1,10 @@
+/// @docImport 'layout/force/force.dart';
+/// @docImport 'layout/layered/layered.dart';
+/// @docImport 'layout/radial.dart';
+/// @docImport 'layout/stress.dart';
+/// @docImport 'layout/tree.dart';
+library;
+
 import 'graph.dart';
 import 'layout/geometry.dart';
 import 'layout/graph_layout.dart';
@@ -8,8 +15,8 @@ import 'model/internal.dart';
 /// Extension on [Graph] providing access to graph layout strategies.
 ///
 /// Computes 2D node coordinates and edge routes using configurable layout
-/// strategies such as `StressLayout`, `ForceLayout`, `LayeredLayout`,
-/// `TreeLayout`, `RadialLayout`, and more.
+/// strategies such as [StressLayout], [ForceLayout], [LayeredLayout],
+/// [TreeLayout], [RadialLayout], and more.
 ///
 /// ```dart
 /// final graph = Graph<String, void>.directed()

@@ -2,10 +2,12 @@ import 'dart:math' as math;
 
 import '../strategy.dart';
 
+/// {@template more.graph.degree_centrality}
 /// Computes the degree centrality of all [vertices].
 ///
 /// Degree centrality of a vertex `v` is `deg(v) / (|V| - 1)`.
 /// Returns `0.0` for all vertices if `|V| <= 1`.
+/// {@endtemplate}
 Map<V, double> degreeCentrality<V>({
   required Iterable<V> vertices,
   required int Function(V vertex) degreeOf,
@@ -21,6 +23,7 @@ Map<V, double> degreeCentrality<V>({
   return result;
 }
 
+/// {@template more.graph.density}
 /// Computes the density of a graph.
 ///
 /// For a directed graph with `|V|` vertices and `|E|` non-self edges, density
@@ -29,6 +32,7 @@ Map<V, double> degreeCentrality<V>({
 /// `2 * |E_u| / (|V| * (|V| - 1))`.
 ///
 /// Returns `0.0` if `|V| < 2`.
+/// {@endtemplate}
 double graphDensity<V>({
   required Iterable<V> vertices,
   required Iterable<V> Function(V vertex) successorsOf,
@@ -49,6 +53,7 @@ double graphDensity<V>({
   return count / maxEdges;
 }
 
+/// {@template more.graph.local_clustering_coefficient}
 /// Returns the local clustering coefficient of [vertex].
 ///
 /// For undirected graphs, this is `2 * e / (k * (k - 1))` where `k` is the
@@ -57,6 +62,7 @@ double graphDensity<V>({
 /// the number of directed edges between distinct neighbours.
 ///
 /// Returns `0.0` if [vertex] has fewer than 2 neighbours.
+/// {@endtemplate}
 double localClusteringCoefficient<V>(
   V vertex, {
   required Iterable<V> Function(V vertex) neighboursOf,
@@ -91,10 +97,12 @@ double localClusteringCoefficient<V>(
   return links / (k * (k - 1));
 }
 
+/// {@template more.graph.average_clustering_coefficient}
 /// Returns the average clustering coefficient across all [vertices] in the
 /// graph.
 ///
 /// Returns `0.0` if [vertices] is empty.
+/// {@endtemplate}
 double averageClusteringCoefficient<V>({
   required Iterable<V> vertices,
   required Iterable<V> Function(V vertex) neighboursOf,
@@ -117,11 +125,13 @@ double averageClusteringCoefficient<V>({
   return count == 0 ? 0.0 : sum / count;
 }
 
+/// {@template more.graph.transitivity}
 /// Returns the transitivity (global clustering coefficient) of an undirected
 /// graph.
 ///
 /// Transitivity is defined as `3 * triangles / connected_triplets`.
 /// Returns `0.0` if there are no connected triplets.
+/// {@endtemplate}
 double graphTransitivity<V>({
   required Iterable<V> vertices,
   required Iterable<V> Function(V vertex) neighboursOf,
@@ -148,6 +158,7 @@ double graphTransitivity<V>({
   return triplets == 0 ? 0.0 : triangles / triplets;
 }
 
+/// {@template more.graph.degree_assortativity}
 /// Computes the degree assortativity coefficient of a graph.
 ///
 /// Assortativity measures the tendency of vertices to connect to other vertices
@@ -162,6 +173,7 @@ double graphTransitivity<V>({
 /// - Returns [double.nan] if the graph has no edges or if degree variance is
 ///   zero (e.g., in regular graphs where all vertices have the exact same
 ///   degree).
+/// {@endtemplate}
 double degreeAssortativity<V>({
   required Iterable<V> vertices,
   required Iterable<V> Function(V vertex) successorsOf,

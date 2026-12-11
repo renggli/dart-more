@@ -12,7 +12,7 @@ const String nanString = 'NaN';
 /// Default string for exponent notation.
 const String notationString = 'e';
 
-/// Extracts digits of an `int` [value] in the provided [base].
+/// Extracts digits of an [int] [value] in the provided [base].
 Iterable<int> intDigits(int value, int base) {
   if (value == 0) {
     return <int>[0];
@@ -26,7 +26,7 @@ Iterable<int> intDigits(int value, int base) {
   return digits.reversed;
 }
 
-/// Extracts digits of a `BigInt` [value] in the provided [base].
+/// Extracts digits of a [BigInt] [value] in the provided [base].
 Iterable<int> bigIntDigits(BigInt value, int base) {
   if (value == BigInt.zero) {
     return <int>[0];

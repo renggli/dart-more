@@ -1,11 +1,13 @@
 import '../strategy.dart';
 
+/// {@template more.graph.page_rank}
 /// Computes the PageRank of [vertices] using power iteration.
 ///
 /// - [damping] is probability of following an edge rather than teleporting
 ///   (default: 0.85).
 /// - [tolerance] is convergence threshold for L1 norm (default: 1e-6).
 /// - [maxIterations] is maximum number of iterations (default: 100).
+/// {@endtemplate}
 Map<V, double> pageRank<V>({
   required Iterable<V> vertices,
   required Iterable<V> Function(V vertex) successorsOf,

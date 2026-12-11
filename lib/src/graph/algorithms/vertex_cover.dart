@@ -2,6 +2,7 @@ import '../strategy.dart';
 import 'bipartite_check.dart' as bipartite_check;
 import 'bipartite_matching.dart' as bipartite_matching;
 
+/// {@template more.graph.minimum_vertex_cover}
 /// Computes a minimum vertex cover of an undirected graph.
 ///
 /// If [approximate] is `true`, uses a 2-approximation algorithm running in
@@ -9,6 +10,7 @@ import 'bipartite_matching.dart' as bipartite_matching;
 /// Otherwise, uses an exact algorithm: König's theorem
 /// (`O(|E| * sqrt(|V|))`) if the graph is bipartite, or branch-and-bound search
 /// if non-bipartite.
+/// {@endtemplate}
 Set<V> minimumVertexCover<V>({
   required Iterable<V> vertices,
   required Iterable<V> Function(V vertex) neighboursOf,
@@ -108,11 +110,13 @@ Set<V> minimumVertexCover<V>({
   return result;
 }
 
+/// {@template more.graph.maximum_independent_set}
 /// Computes a maximum independent set of an undirected graph.
 ///
 /// If [approximate] is `true`, uses a greedy minimum-degree heuristic.
 /// Otherwise, uses an exact algorithm: the complement of the exact minimum
 /// vertex cover.
+/// {@endtemplate}
 Set<V> maximumIndependentSet<V>({
   required Iterable<V> vertices,
   required Iterable<V> Function(V vertex) neighboursOf,

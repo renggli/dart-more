@@ -2,12 +2,14 @@ import 'dart:collection';
 
 import '../strategy.dart';
 
+/// {@template more.graph.betweenness_centrality}
 /// Computes betweenness centrality for all [vertices] using Brandes's algorithm
 /// (`O(|V| * |E|)` for unweighted graphs).
 ///
 /// If [normalized] is `true`, betweenness values are scaled by
 /// `2 / ((n - 1) * (n - 2))` for undirected graphs and
 /// `1 / ((n - 1) * (n - 2))` for directed graphs (where `n = |V|`).
+/// {@endtemplate}
 Map<V, double> betweennessCentrality<V>({
   required Iterable<V> vertices,
   required Iterable<V> Function(V vertex) successorsOf,

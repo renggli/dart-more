@@ -52,6 +52,7 @@ final class ForceLayout<V> extends GraphLayout<V> {
   /// Spacing factor between vertices.
   final double vertexDistance;
 
+  /// @nodoc
   @override
   LayoutResult<V> layoutComponent(LayoutInput<V> input) {
     final list = input.vertices;

@@ -1,3 +1,6 @@
+/// @docImport 'dart:collection' show HashMap;
+library;
+
 /// A Disjoint-set data structure, also known as a union-find data structure or
 /// merge-find set.
 ///
@@ -11,7 +14,7 @@ class DisjointSet<T> {
   /// is initially its own set.
   ///
   /// An optional [nodes] map may be provided to customize element equality
-  /// (for example, `Map.identity()` or a custom `HashMap`).
+  /// (for example, [Map.identity] or a custom [HashMap]).
   new(Iterable<T> elements, {Map<T, DisjointSetNode<T>>? nodes})
     : _nodes = nodes ?? <T, DisjointSetNode<T>>{} {
     final wasEmpty = _nodes.isEmpty;

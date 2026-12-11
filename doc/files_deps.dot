@@ -495,7 +495,6 @@ digraph {
   70 -> 71 [arrowsize="0.8"];
   70 -> 72 [arrowsize="0.8"];
   70 -> 73 [arrowsize="0.8"];
-  71 -> 50 [arrowsize="0.8"];
   72 -> 71 [arrowsize="0.8"];
   73 -> 71 [arrowsize="0.8"];
   74 -> 75 [arrowsize="0.8"];
@@ -537,7 +536,6 @@ digraph {
   84 -> 315 [arrowsize="0.8"];
   84 -> 316 [arrowsize="0.8"];
   84 -> 317 [arrowsize="0.8"];
-  84 -> 86 [arrowsize="0.8"];
   85 -> 308 [arrowsize="0.8"];
   85 -> 84 [arrowsize="0.8"];
   86 -> 322 [arrowsize="0.8"];
@@ -1186,7 +1184,6 @@ digraph {
   274 -> 277 [arrowsize="0.8"];
   275 -> 14 [arrowsize="0.8"];
   275 -> 277 [arrowsize="0.8"];
-  276 -> 275 [arrowsize="0.8"];
   276 -> 277 [arrowsize="0.8"];
   286 -> 54 [arrowsize="0.8"];
   286 -> 56 [arrowsize="0.8"];

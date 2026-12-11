@@ -1,11 +1,13 @@
 import '../strategy.dart';
 
+/// {@template more.graph.has_cycle}
 /// Checks if a directed graph has a cycle.
 ///
 /// The algorithm traverses the graph using a depth-first search approach. It
 /// handles disconnected graphs by iterating through all vertices.
 ///
 /// See https://en.wikipedia.org/wiki/Cycle_(graph_theory)#Cycle_detection
+/// {@endtemplate}
 bool hasCycle<V>({
   required Iterable<V> vertices,
   required Iterable<V> Function(V vertex) successorsOf,

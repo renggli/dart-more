@@ -1,7 +1,9 @@
+/// @docImport 'eratosthenes.dart';
+library;
+
 import 'dart:collection' show UnmodifiableListView;
 import 'dart:typed_data';
 
-import 'eratosthenes.dart';
 import 'sieve.dart';
 
 /// Prime sieve of Euler (linear sieve).

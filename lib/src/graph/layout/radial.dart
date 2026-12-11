@@ -48,6 +48,7 @@ final class RadialLayout<V> extends GraphLayout<V> {
   /// Starting angle in radians for ring placement.
   final double startAngle;
 
+  /// @nodoc
   @override
   LayoutResult<V> layoutComponent(LayoutInput<V> input) {
     final V effectiveRoot;

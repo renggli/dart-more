@@ -1,11 +1,13 @@
 import '../strategy.dart';
 
+/// {@template more.graph.dominating_set}
 /// Computes a dominating set using a greedy approximation heuristic.
 ///
 /// A dominating set for a graph is a set of vertices `D` such that every vertex
 /// not in `D` is adjacent to at least one vertex in `D`.
 ///
 /// See https://en.wikipedia.org/wiki/Dominating_set.
+/// {@endtemplate}
 Set<V> dominatingSet<V>({
   required Iterable<V> vertices,
   required Iterable<V> Function(V vertex) neighboursOf,

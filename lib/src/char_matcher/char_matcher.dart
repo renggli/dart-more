@@ -1,3 +1,6 @@
+/// @docImport 'unicode/unicode.dart';
+library;
+
 import 'package:collection/collection.dart';
 import 'package:meta/meta.dart' show immutable, nonVirtual;
 
@@ -20,7 +23,6 @@ import 'operator/conjunctive.dart';
 import 'operator/disjunctive.dart';
 import 'operator/negate.dart';
 import 'operator/none.dart';
-import 'unicode/unicode.dart';
 
 /// Abstract character matcher function.
 ///

@@ -33,6 +33,7 @@ final class RandomLayout<V> extends GraphLayout<V> {
   @override
   bool get packDisconnectedComponents => false;
 
+  /// @nodoc
   @override
   LayoutResult<V> layoutComponent(LayoutInput<V> input) {
     final list = input.vertices;

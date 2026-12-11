@@ -45,6 +45,7 @@ final class GridLayout<V> extends GraphLayout<V> {
   @override
   bool get packDisconnectedComponents => false;
 
+  /// @nodoc
   @override
   LayoutResult<V> layoutComponent(LayoutInput<V> input) {
     final list = order?.toList() ?? input.vertices;

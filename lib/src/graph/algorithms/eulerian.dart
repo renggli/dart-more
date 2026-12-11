@@ -2,8 +2,10 @@ import '../edge.dart';
 import '../path.dart';
 import '../strategy.dart';
 
+/// {@template more.graph.has_eulerian_circuit}
 /// Checks if a graph has an Eulerian circuit (a closed trail visiting every
 /// edge exactly once).
+/// {@endtemplate}
 bool hasEulerianCircuit<V, E>({
   required Iterable<V> vertices,
   required Iterable<Edge<V, E>> Function(V vertex) outgoingEdgesOf,
@@ -27,8 +29,10 @@ bool hasEulerianCircuit<V, E>({
     ) !=
     null;
 
+/// {@template more.graph.has_eulerian_path}
 /// Checks if a graph has an Eulerian path (a trail visiting every edge
 /// exactly once).
+/// {@endtemplate}
 bool hasEulerianPath<V, E>({
   required Iterable<V> vertices,
   required Iterable<Edge<V, E>> Function(V vertex) outgoingEdgesOf,
@@ -52,9 +56,11 @@ bool hasEulerianPath<V, E>({
     ) !=
     null;
 
+/// {@template more.graph.find_eulerian_path}
 /// Finds an Eulerian path or circuit in a graph using Hierholzer's algorithm.
 ///
 /// Returns `null` if no Eulerian path or circuit exists.
+/// {@endtemplate}
 Path<V, E>? findEulerianPath<V, E>({
   required Iterable<V> vertices,
   required Iterable<Edge<V, E>> Function(V vertex) outgoingEdgesOf,

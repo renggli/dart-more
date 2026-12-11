@@ -2,6 +2,7 @@ import 'dart:math' as math;
 
 import '../strategy.dart';
 
+/// {@template more.graph.katz_centrality}
 /// Computes Katz centrality for all vertices.
 ///
 /// Katz centrality calculates the relative influence of a node within a network
@@ -10,6 +11,7 @@ import '../strategy.dart';
 /// immediate neighbors (walks), penalized by an attenuation factor [alpha].
 ///
 /// See https://en.wikipedia.org/wiki/Katz_centrality.
+/// {@endtemplate}
 Map<V, double> katzCentrality<V>({
   required Iterable<V> vertices,
   required Iterable<V> Function(V vertex) predecessorsOf,

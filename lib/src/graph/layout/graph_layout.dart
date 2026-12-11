@@ -158,6 +158,8 @@ abstract class GraphLayout<V> {
   }
 
   /// Internal layout implementation for a single connected component.
+  ///
+  /// @nodoc
   @internal
   LayoutResult<V> layoutComponent(LayoutInput<V> input);
 }

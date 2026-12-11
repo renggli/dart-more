@@ -2,10 +2,12 @@ import 'dart:math';
 
 import '../strategy.dart';
 
+/// {@template more.graph.strongly_connected}
 /// The Tarjan's algorithm enumerates the strongly connected components (SCCs).
 /// It runs in linear time.
 ///
 /// See https://en.wikipedia.org/wiki/Tarjan%27s_strongly_connected_components_algorithm.
+/// {@endtemplate}
 Iterable<Set<V>> tarjanStronglyConnected<V>(
   Iterable<V> vertices, {
   required Iterable<V> Function(V vertex) successorsOf,

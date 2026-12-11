@@ -1,14 +1,16 @@
 import '../strategy.dart';
 
+/// {@template more.graph.bron_kerbosch_cliques}
 /// The Bron–Kerbosch algorithm enumerates all *maximal cliques* in an
 /// undirected graph. This implementation uses the variation with pivoting. The
 /// algorithm has exponential complexity, but for graphs with small outgoing
 /// vertex degree is fast.
 ///
+/// See https://en.wikipedia.org/wiki/Bron%E2%80%93Kerbosch_algorithm.
+/// {@endtemplate}
+///
 /// [vertices] should be the nodes of the graph. [neighboursOf] is a function
 /// that returns the neighbours of a vertex.
-///
-/// See https://en.wikipedia.org/wiki/Bron%E2%80%93Kerbosch_algorithm.
 Iterable<Set<V>> bronKerboschCliques<V>(
   Iterable<V> vertices, {
   required Iterable<V> Function(V vertex) neighboursOf,

@@ -42,6 +42,7 @@ final class SpectralLayout<V> extends GraphLayout<V> {
   /// Spacing between packed components.
   final double vertexDistance;
 
+  /// @nodoc
   @override
   LayoutResult<V> layoutComponent(LayoutInput<V> input) {
     final list = input.vertices;

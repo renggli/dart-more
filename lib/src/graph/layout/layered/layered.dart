@@ -58,6 +58,7 @@ final class LayeredLayout<V> extends GraphLayout<V> {
   @override
   bool get packDisconnectedComponents => layers == null && layerOf == null;
 
+  /// @nodoc
   @override
   LayoutResult<V> layoutComponent(LayoutInput<V> input) {
     final allVertices = input.vertices;

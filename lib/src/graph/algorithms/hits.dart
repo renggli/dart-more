@@ -2,12 +2,14 @@ import 'dart:math' as math;
 
 import '../strategy.dart';
 
+/// {@template more.graph.hits}
 /// Computes Kleinberg's Hyperlink-Induced Topic Search (HITS) authority and
 /// hub centrality scores.
 ///
 /// Returns a named record `({Map<V, double> authorities, Map<V, double> hubs})`.
 ///
 /// See https://en.wikipedia.org/wiki/HITS_algorithm.
+/// {@endtemplate}
 ({Map<V, double> authorities, Map<V, double> hubs}) hits<V>({
   required Iterable<V> vertices,
   required Iterable<V> Function(V vertex) successorsOf,

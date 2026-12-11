@@ -8,10 +8,12 @@ extension LcmIntegerExtension on int {
 
 /// Extension on [Iterable] of [int] providing [lcm].
 extension LcmIntegerIterableExtension on Iterable<int> {
+  /// {@template more.math.lcm_iterable}
   /// Returns the least common multiple (LCM) of the values in this [Iterable].
   /// This is the smallest positive integer that is divisible by all numbers.
   ///
   /// Throws a [StateError] if this [Iterable] is empty.
+  /// {@endtemplate}
   int lcm() => reduce((a, b) => a.lcm(b)).abs();
 }
 
@@ -26,9 +28,6 @@ extension LcmBigIntExtension on BigInt {
 
 /// Extension on [Iterable] of [BigInt] providing [lcm].
 extension LcmBigIntIterableExtension on Iterable<BigInt> {
-  /// Returns the least common multiple (LCM) of the values in this [Iterable].
-  /// This is the smallest positive integer that is divisible by all numbers.
-  ///
-  /// Throws a [StateError] if this [Iterable] is empty.
+  /// {@macro more.math.lcm_iterable}
   BigInt lcm() => reduce((a, b) => a.lcm(b)).abs();
 }

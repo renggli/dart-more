@@ -1,5 +1,8 @@
-import 'dart:collection'
-    show IterableBase, MapBase, SetBase, SplayTreeMap, SplayTreeSet;
+/// @docImport 'dart:collection' show SplayTreeMap, SplayTreeSet;
+/// @docImport 'sorted_list.dart' show SortedList;
+library;
+
+import 'dart:collection' show IterableBase, MapBase, SetBase;
 
 import 'package:meta/meta.dart';
 

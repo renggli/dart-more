@@ -3,6 +3,7 @@ import 'dart:typed_data';
 
 import '../strategy.dart';
 
+/// {@template more.graph.modularity}
 /// Computes the Newman–Girvan modularity of [communities] in a graph.
 ///
 /// Modularity measures the density of edges inside communities compared to
@@ -19,6 +20,7 @@ import '../strategy.dart';
 /// and in-degrees of vertices in community `c`.
 ///
 /// Returns `0.0` if the graph has no edges (`m = 0`).
+/// {@endtemplate}
 double modularity<V>({
   required Iterable<V> vertices,
   required Iterable<V> Function(V vertex) successorsOf,
@@ -75,6 +77,7 @@ double modularity<V>({
   return q;
 }
 
+/// {@template more.graph.label_propagation_communities}
 /// Detects communities in an undirected graph using the asynchronous label
 /// propagation algorithm (LPA).
 ///
@@ -85,6 +88,7 @@ double modularity<V>({
 /// If [random] is provided, vertex update order is randomized in each
 /// iteration, and ties are broken randomly; otherwise, deterministic vertex
 /// ordering and smallest-label tie breaking are used.
+/// {@endtemplate}
 Iterable<Set<V>> labelPropagationCommunities<V>({
   required Iterable<V> vertices,
   required Iterable<V> Function(V vertex) neighboursOf,
@@ -174,12 +178,14 @@ Iterable<Set<V>> labelPropagationCommunities<V>({
   return communityMap.values.toList(growable: false);
 }
 
+/// {@template more.graph.louvain_communities}
 /// Detects communities in an undirected graph by maximizing modularity using
 /// the Louvain algorithm.
 ///
 /// [resolution] is the modularity resolution parameter `gamma` (defaults to
 /// `1.0`). Values `> 1.0` yield smaller communities, while values `< 1.0`
 /// yield larger communities.
+/// {@endtemplate}
 Iterable<Set<V>> louvainCommunities<V>({
   required Iterable<V> vertices,
   required Iterable<V> Function(V vertex) neighboursOf,

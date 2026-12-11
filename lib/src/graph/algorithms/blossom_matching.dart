@@ -2,6 +2,7 @@ import 'dart:collection';
 
 import '../strategy.dart';
 
+/// {@template more.graph.maximum_matching}
 /// Computes a maximum cardinality matching in an undirected graph using
 /// Edmonds' Blossom algorithm (O(|V|^3)).
 ///
@@ -10,6 +11,7 @@ import '../strategy.dart';
 ///
 /// Returns a map representing matched pairs (each matched edge appears as
 /// `u -> v` and `v -> u`).
+/// {@endtemplate}
 Map<V, V> maximumMatching<V>({
   required Iterable<V> vertices,
   required Iterable<V> Function(V vertex) neighboursOf,

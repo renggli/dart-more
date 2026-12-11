@@ -6,7 +6,7 @@ part of '../btree.dart';
 /// doubly-linked leaf nodes, while internal nodes store routing keys and subtree
 /// element counts.
 ///
-/// ### Advantages over [SplayTreeMap], `SortedList`, and [List]
+/// ### Advantages over [SplayTreeMap], [SortedList], and [List]
 ///
 /// - **vs. [SplayTreeMap]**: Delivers `O(log n)` positional rank/select
 ///   ([keyAt], [indexOfKey], [removeAt]) instead of `O(n)` scans, and `O(1)`
@@ -15,15 +15,16 @@ part of '../btree.dart';
 ///   single-key lookups remain comparable and mutations trade slightly higher
 ///   constant-factor array shifts for shallower `O(log_B n)` tree height and
 ///   fewer heap allocations.
-/// - **vs. `SortedList`**: Supports `O(log n)` insertions and removals instead
+/// - **vs. [SortedList]**: Supports `O(log n)` insertions and removals instead
 ///   of `O(n)` contiguous list shifts, making bulk construction and mutations
 ///   much faster while retaining `O(log n)` positional access and binary search
-///   (`SortedList` remains faster for static `O(1)` indexing and iteration).
+///   ([SortedList] remains faster for static `O(1)` indexing and iteration).
 /// - **vs. [List]**: Maintains keys in sorted order automatically on insertion
 ///   with `O(log n)` lookup, range queries, and neighbor searches ([floorKey],
 ///   [ceilingKey]), whereas an unsorted [List] requires `O(n)` linear scan or
 ///   `O(n log n)` full re-sorting.
 ///
+/// {@template more.collection.btree.sizing}
 /// ### Sizing [minEntries] and [maxEntries]
 ///
 /// - [maxEntries] (`M`) defines the maximum number of entries in a leaf node
@@ -35,6 +36,7 @@ part of '../btree.dart';
 ///   around `64` to `128`) flatten tree height and speed up scans.
 /// - **Write-heavy workloads**: Smaller capacities (`maxEntries` around `8` to
 ///   `16`) reduce intra-node list shifting overhead on mutation.
+/// {@endtemplate}
 ///
 /// ```dart
 /// final map = BTreeMap<String, int>.of({'b': 2, 'a': 1, 'c': 3});

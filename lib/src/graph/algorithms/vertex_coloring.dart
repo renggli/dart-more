@@ -1,5 +1,6 @@
 import '../strategy.dart';
 
+/// {@template more.graph.vertex_coloring}
 /// Computes a greedy coloring of the vertices in a graph.
 ///
 /// The algorithm iterates over all vertices and assigns the smallest integer
@@ -8,6 +9,7 @@ import '../strategy.dart';
 /// The result is a map from vertex to color (integer).
 ///
 /// See https://en.wikipedia.org/wiki/Graph_coloring for more information.
+/// {@endtemplate}
 Map<V, int> vertexColoring<V>({
   required Iterable<V> vertices,
   required Iterable<V> Function(V vertex) neighboursOf,

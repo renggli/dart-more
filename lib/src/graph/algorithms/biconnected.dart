@@ -2,10 +2,12 @@ import 'dart:math';
 
 import '../strategy.dart';
 
+/// {@template more.graph.articulation_points}
 /// Finds articulation points (cut vertices) in an undirected graph.
 ///
 /// An articulation point is a vertex whose removal increases the number
 /// of connected components of the graph.
+/// {@endtemplate}
 Set<V> articulationPoints<V>({
   required Iterable<V> vertices,
   required Iterable<V> Function(V vertex) neighboursOf,

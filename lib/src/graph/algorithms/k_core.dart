@@ -1,10 +1,12 @@
 import '../strategy.dart';
 
+/// {@template more.graph.core_numbers}
 /// Computes the core numbers of all [vertices] using the Matula–Beck
 /// `O(|V| + |E|)` algorithm.
 ///
 /// The core number (or coreness) of a vertex is the highest order `k` of a
 /// k-core that contains that vertex.
+/// {@endtemplate}
 Map<V, int> coreNumbers<V>({
   required Iterable<V> vertices,
   required Iterable<V> Function(V vertex) neighboursOf,
