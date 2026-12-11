@@ -109,5 +109,13 @@ void main() {
       check(custom.compareLines(['aaa', '', 'bbb'], ['xxx', '', 'yyy']))
           .deepEquals(['- aaa', '+ xxx', '  ', '- bbb', '+ yyy']);
     });
+
+    test('keeps tabs in guide lines', () {
+      // The intra-line guide lines must reuse the original whitespace of the
+      // compared lines (here the tab), otherwise the `^`/`-`/`+` markers no
+      // longer line up with the content when rendered with tab stops.
+      check(differ.compareLines(['ab\tc'], ['ab\tb']))
+          .deepEquals(['- ab\tc', '?   \t^', '+ ab\tb', '?   \t^']);
+    });
   });
 }

@@ -261,9 +261,38 @@ class ReadableDiffer extends Differ {
     String tags,
   ) sync* {
     yield printer(line);
-    tags = tags.trimRight();
+    tags = _keepOriginalWhitespace(line, tags).trimRight();
     if (tags.isNotEmpty) yield replaceLine(tags);
   }
 }
+
+/// Replaces the leading blanks of the guide [tags] with the original
+/// whitespace characters of [line], so that the markers (`^`, `-`, `+`) stay
+/// aligned with the content line even when it contains tabs. This mirrors the
+/// `_keep_original_ws` helper of Python's `difflib`.
+String _keepOriginalWhitespace(String line, String tags) {
+  final lineRunes = line.runes.iterator;
+  final tagRunes = tags.runes.iterator;
+  final result = StringBuffer();
+  while (lineRunes.moveNext() && tagRunes.moveNext()) {
+    final lineRune = lineRunes.current, tagRune = tagRunes.current;
+    result.writeCharCode(
+      tagRune == _space && _isWhitespace(lineRune) ? lineRune : tagRune,
+    );
+  }
+  return result.toString();
+}
+
+/// The space character code.
+const _space = 0x20;
+
+/// Whether the character [rune] is an ASCII whitespace character.
+bool _isWhitespace(int rune) =>
+    rune == 0x09 || // horizontal tab
+    rune == 0x0a || // line feed
+    rune == 0x0b || // vertical tab
+    rune == 0x0c || // form feed
+    rune == 0x0d || // carriage return
+    rune == _space; // space
 
 const _stringPrinter = Printer<String>.standard();
