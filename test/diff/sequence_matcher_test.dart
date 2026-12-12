@@ -39,7 +39,7 @@ void main() {
         target: 'abcd abcd'.split(''),
       );
       check(matcher.findLongestMatch())
-          .equals(const Match(sourceStart: 0, targetStart: 4, length: 5));
+          .equals(const DiffMatch(sourceStart: 0, targetStart: 4, length: 5));
     });
 
     test('findLongestMatch (with junk)', () {
@@ -49,7 +49,7 @@ void main() {
         isJunk: (char) => char == ' ',
       );
       check(matcher.findLongestMatch())
-          .equals(const Match(sourceStart: 1, targetStart: 0, length: 6));
+          .equals(const DiffMatch(sourceStart: 1, targetStart: 0, length: 6));
     });
 
     test('findLongestMatch (invalid range)', () {
@@ -73,7 +73,7 @@ void main() {
       check(matcher.targetPopular).deepEquals(['x']);
       final match = matcher.findLongestMatch();
       check(match)
-          .equals(const Match(sourceStart: 0, targetStart: 98, length: 5));
+          .equals(const DiffMatch(sourceStart: 0, targetStart: 98, length: 5));
     });
 
     test('matches', () {
@@ -82,9 +82,9 @@ void main() {
         target: 'abcd'.split(''),
       );
       check(matcher.matches).deepEquals([
-        const Match(sourceStart: 0, targetStart: 0, length: 2),
-        const Match(sourceStart: 3, targetStart: 2, length: 2),
-        const Match(sourceStart: 5, targetStart: 4, length: 0),
+        const DiffMatch(sourceStart: 0, targetStart: 0, length: 2),
+        const DiffMatch(sourceStart: 3, targetStart: 2, length: 2),
+        const DiffMatch(sourceStart: 5, targetStart: 4, length: 0),
       ]);
     });
 
@@ -94,36 +94,36 @@ void main() {
         target: 'abycdf'.split(''),
       );
       check(matcher.operations).deepEquals([
-        const Operation(
-          OperationType.delete,
+        const DiffOperation(
+          DiffOperationType.delete,
           sourceStart: 0,
           sourceEnd: 1,
           targetStart: 0,
           targetEnd: 0,
         ),
-        const Operation(
-          OperationType.equal,
+        const DiffOperation(
+          DiffOperationType.equal,
           sourceStart: 1,
           sourceEnd: 3,
           targetStart: 0,
           targetEnd: 2,
         ),
-        const Operation(
-          OperationType.replace,
+        const DiffOperation(
+          DiffOperationType.replace,
           sourceStart: 3,
           sourceEnd: 4,
           targetStart: 2,
           targetEnd: 3,
         ),
-        const Operation(
-          OperationType.equal,
+        const DiffOperation(
+          DiffOperationType.equal,
           sourceStart: 4,
           sourceEnd: 6,
           targetStart: 3,
           targetEnd: 5,
         ),
-        const Operation(
-          OperationType.insert,
+        const DiffOperation(
+          DiffOperationType.insert,
           sourceStart: 6,
           sourceEnd: 6,
           targetStart: 5,
@@ -145,22 +145,22 @@ void main() {
       final matcher = SequenceMatcher(source: source, target: target);
       check(matcher.groupedOperations()).deepEquals([
         [
-          const Operation(
-            OperationType.equal,
+          const DiffOperation(
+            DiffOperationType.equal,
             sourceStart: 5,
             sourceEnd: 8,
             targetStart: 5,
             targetEnd: 8,
           ),
-          const Operation(
-            OperationType.insert,
+          const DiffOperation(
+            DiffOperationType.insert,
             sourceStart: 8,
             sourceEnd: 8,
             targetStart: 8,
             targetEnd: 9,
           ),
-          const Operation(
-            OperationType.equal,
+          const DiffOperation(
+            DiffOperationType.equal,
             sourceStart: 8,
             sourceEnd: 11,
             targetStart: 9,
@@ -168,36 +168,36 @@ void main() {
           ),
         ],
         [
-          const Operation(
-            OperationType.equal,
+          const DiffOperation(
+            DiffOperationType.equal,
             sourceStart: 16,
             sourceEnd: 19,
             targetStart: 17,
             targetEnd: 20,
           ),
-          const Operation(
-            OperationType.replace,
+          const DiffOperation(
+            DiffOperationType.replace,
             sourceStart: 19,
             sourceEnd: 20,
             targetStart: 20,
             targetEnd: 21,
           ),
-          const Operation(
-            OperationType.equal,
+          const DiffOperation(
+            DiffOperationType.equal,
             sourceStart: 20,
             sourceEnd: 22,
             targetStart: 21,
             targetEnd: 23,
           ),
-          const Operation(
-            OperationType.delete,
+          const DiffOperation(
+            DiffOperationType.delete,
             sourceStart: 22,
             sourceEnd: 27,
             targetStart: 23,
             targetEnd: 23,
           ),
-          const Operation(
-            OperationType.equal,
+          const DiffOperation(
+            DiffOperationType.equal,
             sourceStart: 27,
             sourceEnd: 30,
             targetStart: 23,
@@ -205,22 +205,22 @@ void main() {
           ),
         ],
         [
-          const Operation(
-            OperationType.equal,
+          const DiffOperation(
+            DiffOperationType.equal,
             sourceStart: 31,
             sourceEnd: 34,
             targetStart: 27,
             targetEnd: 30,
           ),
-          const Operation(
-            OperationType.replace,
+          const DiffOperation(
+            DiffOperationType.replace,
             sourceStart: 34,
             sourceEnd: 35,
             targetStart: 30,
             targetEnd: 31,
           ),
-          const Operation(
-            OperationType.equal,
+          const DiffOperation(
+            DiffOperationType.equal,
             sourceStart: 35,
             sourceEnd: 38,
             targetStart: 31,
@@ -242,8 +242,9 @@ void main() {
       check(matcher.ratio).isCloseTo(1, epsilon);
       check(matcher.quickRatio).isCloseTo(1, epsilon);
       check(matcher.realQuickRatio).isCloseTo(1, epsilon);
-      check(matcher.matches)
-          .deepEquals([const Match(sourceStart: 0, targetStart: 0, length: 0)]);
+      check(matcher.matches).deepEquals([
+        const DiffMatch(sourceStart: 0, targetStart: 0, length: 0),
+      ]);
       check(matcher.operations).isEmpty;
       check(matcher.groupedOperations()).isEmpty;
       check(matcher.targetJunk).isEmpty;
@@ -277,15 +278,15 @@ void main() {
       check(matcher.quickRatio).isCloseTo(0.995, epsilon);
       check(matcher.realQuickRatio).isCloseTo(0.995, epsilon);
       check(matcher.operations).deepEquals([
-        const Operation(
-          OperationType.insert,
+        const DiffOperation(
+          DiffOperationType.insert,
           sourceStart: 0,
           sourceEnd: 0,
           targetStart: 0,
           targetEnd: 1,
         ),
-        const Operation(
-          OperationType.equal,
+        const DiffOperation(
+          DiffOperationType.equal,
           sourceStart: 0,
           sourceEnd: 100,
           targetStart: 1,
@@ -304,22 +305,22 @@ void main() {
       check(matcher.quickRatio).isCloseTo(0.995, epsilon);
       check(matcher.realQuickRatio).isCloseTo(0.995, epsilon);
       check(matcher.operations).deepEquals([
-        const Operation(
-          OperationType.equal,
+        const DiffOperation(
+          DiffOperationType.equal,
           sourceStart: 0,
           sourceEnd: 50,
           targetStart: 0,
           targetEnd: 50,
         ),
-        const Operation(
-          OperationType.insert,
+        const DiffOperation(
+          DiffOperationType.insert,
           sourceStart: 50,
           sourceEnd: 50,
           targetStart: 50,
           targetEnd: 51,
         ),
-        const Operation(
-          OperationType.equal,
+        const DiffOperation(
+          DiffOperationType.equal,
           sourceStart: 50,
           sourceEnd: 100,
           targetStart: 51,
@@ -338,15 +339,15 @@ void main() {
       check(matcher.quickRatio).isCloseTo(0.995, epsilon);
       check(matcher.realQuickRatio).isCloseTo(0.995, epsilon);
       check(matcher.operations).deepEquals([
-        const Operation(
-          OperationType.equal,
+        const DiffOperation(
+          DiffOperationType.equal,
           sourceStart: 0,
           sourceEnd: 100,
           targetStart: 0,
           targetEnd: 100,
         ),
-        const Operation(
-          OperationType.delete,
+        const DiffOperation(
+          DiffOperationType.delete,
           sourceStart: 100,
           sourceEnd: 101,
           targetStart: 100,
@@ -367,15 +368,15 @@ void main() {
       check(matcher.quickRatio).isCloseTo(0.990, epsilon);
       check(matcher.realQuickRatio).isCloseTo(1, epsilon);
       check(matcher.operations).deepEquals([
-        const Operation(
-          OperationType.replace,
+        const DiffOperation(
+          DiffOperationType.replace,
           sourceStart: 0,
           sourceEnd: 1,
           targetStart: 0,
           targetEnd: 1,
         ),
-        const Operation(
-          OperationType.equal,
+        const DiffOperation(
+          DiffOperationType.equal,
           sourceStart: 1,
           sourceEnd: 101,
           targetStart: 1,
@@ -394,22 +395,22 @@ void main() {
       check(matcher.quickRatio).isCloseTo(0.990, epsilon);
       check(matcher.realQuickRatio).isCloseTo(1, epsilon);
       check(matcher.operations).deepEquals([
-        const Operation(
-          OperationType.equal,
+        const DiffOperation(
+          DiffOperationType.equal,
           sourceStart: 0,
           sourceEnd: 50,
           targetStart: 0,
           targetEnd: 50,
         ),
-        const Operation(
-          OperationType.replace,
+        const DiffOperation(
+          DiffOperationType.replace,
           sourceStart: 50,
           sourceEnd: 51,
           targetStart: 50,
           targetEnd: 51,
         ),
-        const Operation(
-          OperationType.equal,
+        const DiffOperation(
+          DiffOperationType.equal,
           sourceStart: 51,
           sourceEnd: 101,
           targetStart: 51,
@@ -428,15 +429,15 @@ void main() {
       check(matcher.quickRatio).isCloseTo(0.990, epsilon);
       check(matcher.realQuickRatio).isCloseTo(1, epsilon);
       check(matcher.operations).deepEquals([
-        const Operation(
-          OperationType.equal,
+        const DiffOperation(
+          DiffOperationType.equal,
           sourceStart: 0,
           sourceEnd: 100,
           targetStart: 0,
           targetEnd: 100,
         ),
-        const Operation(
-          OperationType.replace,
+        const DiffOperation(
+          DiffOperationType.replace,
           sourceStart: 100,
           sourceEnd: 101,
           targetStart: 100,
@@ -457,15 +458,15 @@ void main() {
       check(matcher.quickRatio).isCloseTo(0.995, epsilon);
       check(matcher.realQuickRatio).isCloseTo(0.995, epsilon);
       check(matcher.operations).deepEquals([
-        const Operation(
-          OperationType.delete,
+        const DiffOperation(
+          DiffOperationType.delete,
           sourceStart: 0,
           sourceEnd: 1,
           targetStart: 0,
           targetEnd: 0,
         ),
-        const Operation(
-          OperationType.equal,
+        const DiffOperation(
+          DiffOperationType.equal,
           sourceStart: 1,
           sourceEnd: 101,
           targetStart: 0,
@@ -484,22 +485,22 @@ void main() {
       check(matcher.quickRatio).isCloseTo(0.995, epsilon);
       check(matcher.realQuickRatio).isCloseTo(0.995, epsilon);
       check(matcher.operations).deepEquals([
-        const Operation(
-          OperationType.equal,
+        const DiffOperation(
+          DiffOperationType.equal,
           sourceStart: 0,
           sourceEnd: 50,
           targetStart: 0,
           targetEnd: 50,
         ),
-        const Operation(
-          OperationType.delete,
+        const DiffOperation(
+          DiffOperationType.delete,
           sourceStart: 50,
           sourceEnd: 51,
           targetStart: 50,
           targetEnd: 50,
         ),
-        const Operation(
-          OperationType.equal,
+        const DiffOperation(
+          DiffOperationType.equal,
           sourceStart: 51,
           sourceEnd: 101,
           targetStart: 50,
@@ -518,15 +519,15 @@ void main() {
       check(matcher.quickRatio).isCloseTo(0.995, epsilon);
       check(matcher.realQuickRatio).isCloseTo(0.995, epsilon);
       check(matcher.operations).deepEquals([
-        const Operation(
-          OperationType.equal,
+        const DiffOperation(
+          DiffOperationType.equal,
           sourceStart: 0,
           sourceEnd: 100,
           targetStart: 0,
           targetEnd: 100,
         ),
-        const Operation(
-          OperationType.delete,
+        const DiffOperation(
+          DiffOperationType.delete,
           sourceStart: 100,
           sourceEnd: 101,
           targetStart: 100,

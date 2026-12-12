@@ -6,15 +6,15 @@ import '../test_utils.dart';
 
 void main() {
   group('operation', () {
-    const operation = Operation(
-      OperationType.equal,
+    const operation = DiffOperation(
+      DiffOperationType.equal,
       sourceStart: 1,
       sourceEnd: 2,
       targetStart: 2,
       targetEnd: 3,
     );
-    const other = Operation(
-      OperationType.replace,
+    const other = DiffOperation(
+      DiffOperationType.replace,
       sourceStart: 4,
       sourceEnd: 5,
       targetStart: 6,
@@ -23,7 +23,7 @@ void main() {
 
     test('properties', () {
       check(operation)
-        ..type.equals(OperationType.equal)
+        ..type.equals(DiffOperationType.equal)
         ..sourceStart.equals(1)
         ..sourceEnd.equals(2)
         ..targetStart.equals(2)
@@ -31,8 +31,8 @@ void main() {
     });
 
     test('empty', () {
-      check(Operation.empty)
-        ..type.equals(OperationType.equal)
+      check(DiffOperation.empty)
+        ..type.equals(DiffOperationType.equal)
         ..sourceStart.equals(0)
         ..sourceEnd.equals(0)
         ..targetStart.equals(0)
@@ -41,7 +41,7 @@ void main() {
 
     test('toString', () {
       check(operation.toString()).endsWith(
-        'OperationType.equal, sourceStart: 1, sourceEnd: 2, targetStart: 2, targetEnd: 3)',
+        'DiffOperationType.equal, sourceStart: 1, sourceEnd: 2, targetStart: 2, targetEnd: 3)',
       );
     });
 
@@ -50,8 +50,8 @@ void main() {
       check(operation == operation).isTrue;
       check(
         operation ==
-            const Operation(
-              OperationType.equal,
+            const DiffOperation(
+              DiffOperationType.equal,
               sourceStart: 1,
               sourceEnd: 2,
               targetStart: 2,
@@ -60,8 +60,8 @@ void main() {
       ).isTrue;
       check(
         operation ==
-            const Operation(
-              OperationType.delete,
+            const DiffOperation(
+              DiffOperationType.delete,
               sourceStart: 1,
               sourceEnd: 2,
               targetStart: 2,
@@ -70,8 +70,8 @@ void main() {
       ).isFalse;
       check(
         operation ==
-            const Operation(
-              OperationType.equal,
+            const DiffOperation(
+              DiffOperationType.equal,
               sourceStart: 9,
               sourceEnd: 2,
               targetStart: 2,
@@ -80,8 +80,8 @@ void main() {
       ).isFalse;
       check(
         operation ==
-            const Operation(
-              OperationType.equal,
+            const DiffOperation(
+              DiffOperationType.equal,
               sourceStart: 1,
               sourceEnd: 9,
               targetStart: 2,
@@ -90,8 +90,8 @@ void main() {
       ).isFalse;
       check(
         operation ==
-            const Operation(
-              OperationType.equal,
+            const DiffOperation(
+              DiffOperationType.equal,
               sourceStart: 1,
               sourceEnd: 2,
               targetStart: 9,
@@ -100,8 +100,8 @@ void main() {
       ).isFalse;
       check(
         operation ==
-            const Operation(
-              OperationType.equal,
+            const DiffOperation(
+              DiffOperationType.equal,
               sourceStart: 1,
               sourceEnd: 2,
               targetStart: 2,
@@ -110,8 +110,8 @@ void main() {
       ).isFalse;
       check(operation.hashCode).not(.it()..equals(other.hashCode));
       check(operation.hashCode).equals(
-        const Operation(
-          OperationType.equal,
+        const DiffOperation(
+          DiffOperationType.equal,
           sourceStart: 1,
           sourceEnd: 2,
           targetStart: 2,

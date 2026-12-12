@@ -5,7 +5,7 @@ import '../../printer/to_string.dart';
 
 /// Encapsulates a matching block when comparing two inputs.
 @immutable
-class Match with ToStringPrinter implements Comparable<Match> {
+class DiffMatch with ToStringPrinter implements Comparable<DiffMatch> {
   /// Constructs a new match.
   const new({
     required this.sourceStart,
@@ -24,7 +24,7 @@ class Match with ToStringPrinter implements Comparable<Match> {
 
   @override
   bool operator ==(Object other) =>
-      other is Match &&
+      other is DiffMatch &&
       sourceStart == other.sourceStart &&
       targetStart == other.targetStart &&
       length == other.length;
@@ -33,7 +33,7 @@ class Match with ToStringPrinter implements Comparable<Match> {
   int get hashCode => Object.hash(sourceStart, targetStart, length);
 
   @override
-  int compareTo(Match other) {
+  int compareTo(DiffMatch other) {
     final s = sourceStart.compareTo(other.sourceStart);
     if (s != 0) return s;
     final t = targetStart.compareTo(other.targetStart);

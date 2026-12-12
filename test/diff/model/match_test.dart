@@ -6,8 +6,8 @@ import '../test_utils.dart';
 
 void main() {
   group('match', () {
-    const match = Match(sourceStart: 1, targetStart: 2, length: 3);
-    const other = Match(sourceStart: 4, targetStart: 5, length: 6);
+    const match = DiffMatch(sourceStart: 1, targetStart: 2, length: 3);
+    const other = DiffMatch(sourceStart: 4, targetStart: 5, length: 6);
 
     test('properties', () {
       check(match)
@@ -24,18 +24,18 @@ void main() {
     test('equality and hashCode', () {
       check(match == other).isFalse;
       check(match == match).isTrue;
-      check(match == const Match(sourceStart: 1, targetStart: 2, length: 3))
+      check(match == const DiffMatch(sourceStart: 1, targetStart: 2, length: 3))
           .isTrue;
-      check(match == const Match(sourceStart: 9, targetStart: 2, length: 3))
+      check(match == const DiffMatch(sourceStart: 9, targetStart: 2, length: 3))
           .isFalse;
-      check(match == const Match(sourceStart: 1, targetStart: 9, length: 3))
+      check(match == const DiffMatch(sourceStart: 1, targetStart: 9, length: 3))
           .isFalse;
-      check(match == const Match(sourceStart: 1, targetStart: 2, length: 9))
+      check(match == const DiffMatch(sourceStart: 1, targetStart: 2, length: 9))
           .isFalse;
       check(match.hashCode).not(.it()..equals(other.hashCode));
-      check(
-        match.hashCode,
-      ).equals(const Match(sourceStart: 1, targetStart: 2, length: 3).hashCode);
+      check(match.hashCode).equals(
+        const DiffMatch(sourceStart: 1, targetStart: 2, length: 3).hashCode,
+      );
     });
 
     test('compareTo', () {
@@ -43,11 +43,11 @@ void main() {
       check(other.compareTo(match)).equals(1);
       check(match.compareTo(match)).equals(0);
 
-      const sameSource = Match(sourceStart: 1, targetStart: 5, length: 3);
+      const sameSource = DiffMatch(sourceStart: 1, targetStart: 5, length: 3);
       check(match.compareTo(sameSource)).equals(-1);
       check(sameSource.compareTo(match)).equals(1);
 
-      const sameSourceAndTarget = Match(
+      const sameSourceAndTarget = DiffMatch(
         sourceStart: 1,
         targetStart: 2,
         length: 5,

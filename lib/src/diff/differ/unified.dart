@@ -56,7 +56,7 @@ class UnifiedDiffer extends Differ {
       final targetRange = _range(group.first.targetStart, group.last.targetEnd);
       yield '@@ -$sourceRange +$targetRange @@';
       for (final operation in group) {
-        if (operation.type == OperationType.equal) {
+        if (operation.type == DiffOperationType.equal) {
           yield* _dump(
             ' ',
             sourceList,
@@ -64,8 +64,8 @@ class UnifiedDiffer extends Differ {
             operation.sourceEnd,
           );
         }
-        if (operation.type == OperationType.replace ||
-            operation.type == OperationType.delete) {
+        if (operation.type == DiffOperationType.replace ||
+            operation.type == DiffOperationType.delete) {
           yield* _dump(
             '-',
             sourceList,
@@ -73,8 +73,8 @@ class UnifiedDiffer extends Differ {
             operation.sourceEnd,
           );
         }
-        if (operation.type == OperationType.replace ||
-            operation.type == OperationType.insert) {
+        if (operation.type == DiffOperationType.replace ||
+            operation.type == DiffOperationType.insert) {
           yield* _dump(
             '+',
             targetList,

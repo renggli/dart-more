@@ -6,7 +6,7 @@ import 'operation_type.dart';
 
 /// Encapsulates an operation when comparing two inputs.
 @immutable
-class Operation with ToStringPrinter {
+class DiffOperation with ToStringPrinter {
   /// Constructs a new operation.
   const new(
     this.type, {
@@ -17,8 +17,8 @@ class Operation with ToStringPrinter {
   });
 
   /// Empty operation spanning zero elements at index `0`.
-  static const empty = Operation(
-    OperationType.equal,
+  static const empty = DiffOperation(
+    DiffOperationType.equal,
     sourceStart: 0,
     sourceEnd: 0,
     targetStart: 0,
@@ -26,7 +26,7 @@ class Operation with ToStringPrinter {
   );
 
   /// The type of the operation.
-  final OperationType type;
+  final DiffOperationType type;
 
   /// The start of the operation in the source.
   final int sourceStart;
@@ -42,7 +42,7 @@ class Operation with ToStringPrinter {
 
   @override
   bool operator ==(Object other) =>
-      other is Operation &&
+      other is DiffOperation &&
       type == other.type &&
       sourceStart == other.sourceStart &&
       sourceEnd == other.sourceEnd &&

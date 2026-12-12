@@ -39,8 +39,8 @@ class SequenceMatcher<T> {
   List<T> _target = const [];
 
   // Internal cached data for matching blocks and operations.
-  UnmodifiableListView<Match>? _matches;
-  UnmodifiableListView<Operation>? _operations;
+  UnmodifiableListView<DiffMatch>? _matches;
+  UnmodifiableListView<DiffOperation>? _operations;
 
   // Internal cached data for `_target` input.
   final Map<T, List<int>> _targetIndices = {};
@@ -100,7 +100,7 @@ class SequenceMatcher<T> {
   Iterable<T> get targetPopular => UnmodifiableSetView(_targetPopular);
 
   /// Finds the longest matching block in the provided ranges.
-  Match findLongestMatch({
+  DiffMatch findLongestMatch({
     int sourceStart = 0,
     int? sourceEnd,
     int targetStart = 0,
@@ -171,7 +171,7 @@ class SequenceMatcher<T> {
         _source[bestSource + bestLength] == _target[bestTarget + bestLength]) {
       bestLength++;
     }
-    return Match(
+    return DiffMatch(
       sourceStart: bestSource,
       targetStart: bestTarget,
       length: bestLength,
@@ -179,10 +179,10 @@ class SequenceMatcher<T> {
   }
 
   /// Returns a list of blocks describing matching subsequences.
-  Iterable<Match> get matches {
+  Iterable<DiffMatch> get matches {
     if (_matches case final matches?) return matches;
     // Find the longest matching blocks iteratively.
-    final blocks = <Match>[];
+    final blocks = <DiffMatch>[];
     final queue = QueueList.from([
       (
         sourceStart: 0,
@@ -223,7 +223,7 @@ class SequenceMatcher<T> {
     }
     blocks.sort();
     // Collapse adjacent blocks.
-    final result = <Match>[];
+    final result = <DiffMatch>[];
     var sourceStart = 0, targetStart = 0, length = 0;
     for (final block in blocks) {
       if (sourceStart + length == block.sourceStart &&
@@ -232,7 +232,7 @@ class SequenceMatcher<T> {
       } else {
         if (length > 0) {
           result.add(
-            Match(
+            DiffMatch(
               sourceStart: sourceStart,
               targetStart: targetStart,
               length: length,
@@ -246,7 +246,7 @@ class SequenceMatcher<T> {
     }
     if (length > 0) {
       result.add(
-        Match(
+        DiffMatch(
           sourceStart: sourceStart,
           targetStart: targetStart,
           length: length,
@@ -254,7 +254,7 @@ class SequenceMatcher<T> {
       );
     }
     result.add(
-      Match(
+      DiffMatch(
         sourceStart: _source.length,
         targetStart: _target.length,
         length: 0,
@@ -265,23 +265,23 @@ class SequenceMatcher<T> {
 
   /// Returns a sequence of operations describing how to turn [source] into
   /// [target].
-  Iterable<Operation> get operations {
+  Iterable<DiffOperation> get operations {
     if (_operations case final operations?) return operations;
-    final result = <Operation>[];
+    final result = <DiffOperation>[];
     var sourceStart = 0, targetStart = 0;
     for (final block in matches) {
       final type =
           sourceStart < block.sourceStart && targetStart < block.targetStart
-          ? OperationType.replace
+          ? DiffOperationType.replace
           : sourceStart < block.sourceStart
-          ? OperationType.delete
+          ? DiffOperationType.delete
           : targetStart < block.targetStart
-          ? OperationType.insert
+          ? DiffOperationType.insert
           : null;
 
       if (type != null) {
         result.add(
-          Operation(
+          DiffOperation(
             type,
             sourceStart: sourceStart,
             sourceEnd: block.sourceStart,
@@ -294,8 +294,8 @@ class SequenceMatcher<T> {
       targetStart = block.targetStart + block.length;
       if (block.length > 0) {
         result.add(
-          Operation(
-            OperationType.equal,
+          DiffOperation(
+            DiffOperationType.equal,
             sourceStart: block.sourceStart,
             sourceEnd: sourceStart,
             targetStart: block.targetStart,
@@ -309,23 +309,23 @@ class SequenceMatcher<T> {
 
   /// Returns a sequence of operations describing how to turn [source] into
   /// [target] keeping a [context] of lines before and after each change.
-  Iterable<List<Operation>> groupedOperations({int context = 3}) {
+  Iterable<List<DiffOperation>> groupedOperations({int context = 3}) {
     if (context < 0) throw ArgumentError.value(context, 'context');
     return _groupedOperations(context);
   }
 
-  Iterable<List<Operation>> _groupedOperations(int context) sync* {
+  Iterable<List<DiffOperation>> _groupedOperations(int context) sync* {
     final codes = [...operations];
     if (codes.isEmpty) return;
-    if (codes.first.type == OperationType.equal) {
-      final Operation(
+    if (codes.first.type == DiffOperationType.equal) {
+      final DiffOperation(
         :type,
         :sourceStart,
         :sourceEnd,
         :targetStart,
         :targetEnd,
       ) = codes.first;
-      codes.first = Operation(
+      codes.first = DiffOperation(
         type,
         sourceStart: max(sourceStart, sourceEnd - context),
         sourceEnd: sourceEnd,
@@ -333,15 +333,15 @@ class SequenceMatcher<T> {
         targetEnd: targetEnd,
       );
     }
-    if (codes.last.type == OperationType.equal) {
-      final Operation(
+    if (codes.last.type == DiffOperationType.equal) {
+      final DiffOperation(
         :type,
         :sourceStart,
         :sourceEnd,
         :targetStart,
         :targetEnd,
       ) = codes.last;
-      codes.last = Operation(
+      codes.last = DiffOperation(
         type,
         sourceStart: sourceStart,
         sourceEnd: min(sourceEnd, sourceStart + context),
@@ -349,14 +349,19 @@ class SequenceMatcher<T> {
         targetEnd: min(targetEnd, targetStart + context),
       );
     }
-    var group = <Operation>[];
+    var group = <DiffOperation>[];
     for (final code in codes) {
-      var Operation(:type, :sourceStart, :sourceEnd, :targetStart, :targetEnd) =
-          code;
-      if (type == OperationType.equal &&
+      var DiffOperation(
+        :type,
+        :sourceStart,
+        :sourceEnd,
+        :targetStart,
+        :targetEnd,
+      ) = code;
+      if (type == DiffOperationType.equal &&
           sourceEnd - sourceStart > 2 * context) {
         group.add(
-          Operation(
+          DiffOperation(
             type,
             sourceStart: sourceStart,
             sourceEnd: min(sourceEnd, sourceStart + context),
@@ -370,7 +375,7 @@ class SequenceMatcher<T> {
         targetStart = max(targetStart, targetEnd - context);
       }
       group.add(
-        Operation(
+        DiffOperation(
           type,
           sourceStart: sourceStart,
           sourceEnd: sourceEnd,
@@ -380,7 +385,7 @@ class SequenceMatcher<T> {
       );
     }
     if (group.isNotEmpty &&
-        !(group.length == 1 && group.first.type == OperationType.equal)) {
+        !(group.length == 1 && group.first.type == DiffOperationType.equal)) {
       yield group;
     }
   }

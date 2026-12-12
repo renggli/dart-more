@@ -1,8 +1,8 @@
 import 'package:checks/checks.dart';
 import 'package:more/diff.dart';
 
-/// Extension on [Subject] of [Match] providing domain-specific checks.
-extension MatchChecks on Subject<Match> {
+/// Extension on [Subject] of [DiffMatch] providing domain-specific checks.
+extension DiffMatchChecks on Subject<DiffMatch> {
   /// Extracts the source start index.
   Subject<int> get sourceStart => has('sourceStart', (m) => m.sourceStart);
 
@@ -13,10 +13,10 @@ extension MatchChecks on Subject<Match> {
   Subject<int> get length => has('length', (m) => m.length);
 }
 
-/// Extension on [Subject] of [Operation] providing domain-specific checks.
-extension OperationChecks on Subject<Operation> {
+/// Extension on [Subject] of [DiffOperation] providing domain-specific checks.
+extension DiffOperationChecks on Subject<DiffOperation> {
   /// Extracts the operation type.
-  Subject<OperationType> get type => has('type', (o) => o.type);
+  Subject<DiffOperationType> get type => has('type', (o) => o.type);
 
   /// Extracts the source start index.
   Subject<int> get sourceStart => has('sourceStart', (o) => o.sourceStart);

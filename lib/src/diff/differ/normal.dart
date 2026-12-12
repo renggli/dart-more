@@ -38,7 +38,7 @@ class NormalDiffer extends Differ {
       final sourceRange = _range(operation.sourceStart, operation.sourceEnd);
       final targetRange = _range(operation.targetStart, operation.targetEnd);
       switch (operation.type) {
-        case OperationType.replace:
+        case DiffOperationType.replace:
           yield '${sourceRange}c$targetRange';
           yield* _dump(
             '<',
@@ -53,7 +53,7 @@ class NormalDiffer extends Differ {
             operation.targetStart,
             operation.targetEnd,
           );
-        case OperationType.delete:
+        case DiffOperationType.delete:
           yield '${sourceRange}d$targetRange';
           yield* _dump(
             '<',
@@ -61,7 +61,7 @@ class NormalDiffer extends Differ {
             operation.sourceStart,
             operation.sourceEnd,
           );
-        case OperationType.insert:
+        case DiffOperationType.insert:
           yield '${sourceRange}a$targetRange';
           yield* _dump(
             '>',
@@ -69,7 +69,7 @@ class NormalDiffer extends Differ {
             operation.targetStart,
             operation.targetEnd,
           );
-        case OperationType.equal:
+        case DiffOperationType.equal:
           break;
       }
     }

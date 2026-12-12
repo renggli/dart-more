@@ -1,6 +1,6 @@
 # Changelog
 
-## 4.11.0 (Unpublished)
+## 5.0.0 (Unpublished)
 
 - Graph library improvements and breaking changes:
   - Export standalone `bipartiteColoring`, `dominatingSet`, `hits`, `katzCentrality`, `stoerWagnerMinCut`, and `tspHeuristic` algorithms.
@@ -8,7 +8,9 @@
   - Decouple standalone `kruskalSpanningTree` and `primSpanningTree` from `Graph` to accept iterables/callbacks and return `List<Edge<V, E>>` (use `graph.spanningTree(...)` for `Graph` instances).
   - Fix edge cases across graph algorithms, layouts, traversals, Mermaid parsing/escaping, and custom `StorageStrategy` handling.
 - Export `DateTimePrinterBuilder` and `DurationPrinterBuilder`, append `'Z'` for UTC values in `DateTimePrinter.iso8601()` (use `DateTimePrinter.dateTime()` to omit it), and place the leading `'-'` before `'P'` in `DurationPrinter.iso8601()`.
-- Omit header lines in `ContextDiffer` and `UnifiedDiffer` when inputs have no differences, and fix `SequenceMatcher` aliasing and `quickRatio` bugs.
+- Diff library improvements and breaking changes:
+  - Rename `Match`, `Operation`, and `OperationType` to `DiffMatch`, `DiffOperation`, and `DiffOperationType` to resolve the symbol conflict with `dart:core`'s `Match` (and `package:web`'s `OperationType`).
+  - Omit header lines in `ContextDiffer` and `UnifiedDiffer` when inputs have no differences, and fix `SequenceMatcher` aliasing and `quickRatio` bugs.
 - Make `minSafeInteger` and `maxSafeInteger` `const` with exact 64-bit bounds on VM and IEEE-754 safe integer bounds on JavaScript.
 - Widen `Comparable<Object?>` bounds across `comparator` and `interval` APIs, and cache `IntervalTree` bounds for faster queries.
 - Interval library improvements and breaking changes:

@@ -61,19 +61,19 @@ class ContextDiffer extends Differ {
       yield '*** $sourceRange ****';
       if (group.any(
         (operation) =>
-            operation.type == OperationType.replace ||
-            operation.type == OperationType.delete,
+            operation.type == DiffOperationType.replace ||
+            operation.type == DiffOperationType.delete,
       )) {
         for (final operation in group) {
           for (var s = operation.sourceStart; s < operation.sourceEnd; s++) {
             switch (operation.type) {
-              case OperationType.replace:
+              case DiffOperationType.replace:
                 yield '! ${sourceList[s]}';
-              case OperationType.delete:
+              case DiffOperationType.delete:
                 yield '- ${sourceList[s]}';
-              case OperationType.insert:
+              case DiffOperationType.insert:
                 break;
-              case OperationType.equal:
+              case DiffOperationType.equal:
                 yield '  ${sourceList[s]}';
             }
           }
@@ -83,19 +83,19 @@ class ContextDiffer extends Differ {
       yield '--- $targetRange ----';
       if (group.any(
         (operation) =>
-            operation.type == OperationType.replace ||
-            operation.type == OperationType.insert,
+            operation.type == DiffOperationType.replace ||
+            operation.type == DiffOperationType.insert,
       )) {
         for (final operation in group) {
           for (var t = operation.targetStart; t < operation.targetEnd; t++) {
             switch (operation.type) {
-              case OperationType.replace:
+              case DiffOperationType.replace:
                 yield '! ${targetList[t]}';
-              case OperationType.delete:
+              case DiffOperationType.delete:
                 break;
-              case OperationType.insert:
+              case DiffOperationType.insert:
                 yield '+ ${targetList[t]}';
-              case OperationType.equal:
+              case DiffOperationType.equal:
                 yield '  ${targetList[t]}';
             }
           }

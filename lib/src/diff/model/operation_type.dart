@@ -1,5 +1,5 @@
-/// The four different types of operations.
-enum OperationType {
+/// The four different types of diff operations.
+enum DiffOperationType {
   /// Replaces elements in source with elements in target.
   replace,
 

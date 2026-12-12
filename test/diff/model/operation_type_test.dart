@@ -5,18 +5,18 @@ import 'package:test/scaffolding.dart';
 void main() {
   group('operation type', () {
     test('values', () {
-      check(OperationType.values).deepEquals([
-        OperationType.replace,
-        OperationType.delete,
-        OperationType.insert,
-        OperationType.equal,
+      check(DiffOperationType.values).deepEquals([
+        DiffOperationType.replace,
+        DiffOperationType.delete,
+        DiffOperationType.insert,
+        DiffOperationType.equal,
       ]);
     });
     test('names', () {
-      check(OperationType.replace.name).equals('replace');
-      check(OperationType.delete.name).equals('delete');
-      check(OperationType.insert.name).equals('insert');
-      check(OperationType.equal.name).equals('equal');
+      check(DiffOperationType.replace.name).equals('replace');
+      check(DiffOperationType.delete.name).equals('delete');
+      check(DiffOperationType.insert.name).equals('insert');
+      check(DiffOperationType.equal.name).equals('equal');
     });
   });
 }

@@ -59,7 +59,7 @@ class ReadableDiffer extends Differ {
     );
     for (final operation in lineMatcher.operations) {
       switch (operation.type) {
-        case OperationType.replace:
+        case DiffOperationType.replace:
           yield* _replace(
             sourceList,
             operation.sourceStart,
@@ -68,21 +68,21 @@ class ReadableDiffer extends Differ {
             operation.targetStart,
             operation.targetEnd,
           );
-        case OperationType.delete:
+        case DiffOperationType.delete:
           yield* _dump(
             deleteLine,
             sourceList,
             operation.sourceStart,
             operation.sourceEnd,
           );
-        case OperationType.insert:
+        case DiffOperationType.insert:
           yield* _dump(
             insertLine,
             targetList,
             operation.targetStart,
             operation.targetEnd,
           );
-        case OperationType.equal:
+        case DiffOperationType.equal:
           yield* _dump(
             equalLine,
             sourceList,
@@ -166,14 +166,14 @@ class ReadableDiffer extends Differ {
         final sourceLength = operation.sourceEnd - operation.sourceStart;
         final targetLength = operation.targetEnd - operation.targetStart;
         switch (operation.type) {
-          case OperationType.replace:
+          case DiffOperationType.replace:
             sourceTags.write('^' * sourceLength);
             targetTags.write('^' * targetLength);
-          case OperationType.delete:
+          case DiffOperationType.delete:
             sourceTags.write('-' * sourceLength);
-          case OperationType.insert:
+          case DiffOperationType.insert:
             targetTags.write('+' * targetLength);
-          case OperationType.equal:
+          case DiffOperationType.equal:
             sourceTags.write(' ' * sourceLength);
             targetTags.write(' ' * targetLength);
         }

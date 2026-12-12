@@ -24,12 +24,12 @@ final matcher = SequenceMatcher<String>(
 // Similarity score in [0.0, 1.0] (also quickRatio and realQuickRatio upper bounds)
 final similarity = matcher.ratio;
 
-// Matching blocks: Match(sourceStart, targetStart, length)
+// Matching blocks: DiffMatch(sourceStart, targetStart, length)
 final blocks = matcher.matches;
 
-// Edit script: Operation(type, sourceStart, sourceEnd, targetStart, targetEnd)
+// Edit script: DiffOperation(type, sourceStart, sourceEnd, targetStart, targetEnd)
 for (final op in matcher.operations) {
-  final kind = op.type; // OperationType.equal, .replace, .insert, or .delete
+  final kind = op.type; // DiffOperationType.equal, .replace, .insert, or .delete
 }
 
 // Grouped operations with surrounding context (for patch generation)
