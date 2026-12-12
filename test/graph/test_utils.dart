@@ -34,7 +34,7 @@ Condition<Edge<V, E>> isEdge<V, E>(
   return edge;
 }
 
-Condition<Path<V, E>> isPath<V, E>({
+Condition<GraphPath<V, E>> isPath<V, E>({
   Object? source = _unspecified,
   Object? target = _unspecified,
   Object? vertices = _unspecified,
@@ -42,8 +42,8 @@ Condition<Path<V, E>> isPath<V, E>({
   Object? edges = _unspecified,
   Object? cost = _unspecified,
 }) {
-  final path = Condition.it<Path<V, E>>()
-    ..has('toString', (p) => p.toString()).contains('Path');
+  final path = Condition.it<GraphPath<V, E>>()
+    ..has('toString', (p) => p.toString()).contains('GraphPath');
   if (source != _unspecified) {
     path.has('source', (p) => p.source).equals(source as V);
   }
@@ -67,7 +67,10 @@ Condition<Path<V, E>> isPath<V, E>({
     path.has('edges', (p) => p.edges).deepEquals(edges as Iterable<Object?>);
   }
   if (cost != _unspecified) {
-    path.isA<Path<V, num>>().has('cost', (p) => p.cost).equals(cost as num);
+    path
+        .isA<GraphPath<V, num>>()
+        .has('cost', (p) => p.cost)
+        .equals(cost as num);
   }
   return path;
 }
@@ -79,7 +82,7 @@ extension EdgeChecks<V, E> on Subject<Edge<V, E>> {
   Subject<bool> get isDirected => has('isDirected', (e) => e.isDirected);
 }
 
-extension PathChecks<V, E> on Subject<Path<V, E>> {
+extension PathChecks<V, E> on Subject<GraphPath<V, E>> {
   Subject<V> get source => has('source', (p) => p.source);
   Subject<V> get target => has('target', (p) => p.target);
   Subject<List<V>> get vertices => has('vertices', (p) => p.vertices);
@@ -87,7 +90,7 @@ extension PathChecks<V, E> on Subject<Path<V, E>> {
   Subject<Iterable<Edge<V, E>>> get edges => has('edges', (p) => p.edges);
 }
 
-extension NumericPathChecks<V> on Subject<Path<V, num>> {
+extension NumericPathChecks<V> on Subject<GraphPath<V, num>> {
   Subject<num> get cost => has('cost', (p) => p.cost);
 }
 

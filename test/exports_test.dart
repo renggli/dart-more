@@ -11,10 +11,13 @@ import 'package:test/scaffolding.dart';
 /// Collects all public top-level symbol names exported by [library].
 Set<String> exportedNames(
   LibraryMirror library, [
-  Set<LibraryMirror>? visited,
+  Map<LibraryMirror, Set<String>>? cache,
+  Set<LibraryMirror>? active,
 ]) {
-  visited ??= {};
-  if (!visited.add(library)) return {};
+  cache ??= {};
+  if (cache[library] case final cached?) return cached;
+  active ??= {};
+  if (!active.add(library)) return const {};
   final names = <String>{};
   for (final entry in library.declarations.entries) {
     if (!entry.value.isPrivate) {
@@ -25,20 +28,27 @@ Set<String> exportedNames(
     if (!dependency.isExport) continue;
     final target = dependency.targetLibrary;
     if (target == null) continue;
-    var exported = exportedNames(target, visited);
+    var exported = exportedNames(target, cache, active);
+    final shown = <String>{};
+    final hidden = <String>{};
     for (final combinator in dependency.combinators) {
-      final identifiers = combinator.identifiers
-          .map(MirrorSystem.getName)
-          .toSet();
+      final identifiers = combinator.identifiers.map(MirrorSystem.getName);
       if (combinator.isShow) {
-        exported = exported.intersection(identifiers);
+        shown.addAll(identifiers);
       } else if (combinator.isHide) {
-        exported = exported.difference(identifiers);
+        hidden.addAll(identifiers);
       }
+    }
+    if (shown.isNotEmpty) {
+      exported = exported.intersection(shown);
+    }
+    if (hidden.isNotEmpty) {
+      exported = exported.difference(hidden);
     }
     names.addAll(exported);
   }
-  return names;
+  active.remove(library);
+  return cache[library] = names;
 }
 
 void main() {
@@ -79,7 +89,10 @@ void main() {
         Uri.parse('package:more/more.dart'),
       );
       moreNames = exportedNames(moreLibrary);
-      check(moreNames).contains('DiffMatch');
+      check(moreNames)
+        ..contains('DiffMatch')
+        ..contains('GraphPath')
+        ..not(.it()..contains('Path'));
     });
 
     for (final uri in sdkLibraries) {

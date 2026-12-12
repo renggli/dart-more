@@ -116,7 +116,7 @@ export 'src/graph/operations/logical.dart' show LogicalGraphExtension;
 export 'src/graph/operations/map.dart' show MapGraphExtension;
 export 'src/graph/operations/mermaid.dart' show MermaidGraphExtension;
 export 'src/graph/operations/transitive.dart' show TransitiveGraphExtension;
-export 'src/graph/path.dart' show NumericPathExtension, Path;
+export 'src/graph/path.dart' show GraphPath, NumericPathExtension;
 export 'src/graph/strategy.dart' hide StorageStrategyExtension;
 export 'src/graph/traverse/breadth_first.dart'
     show BreadthFirstGraphExtension, BreadthFirstIterable;

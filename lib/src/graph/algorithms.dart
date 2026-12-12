@@ -57,7 +57,7 @@ extension AlgorithmsGraphExtension<V, E> on Graph<V, E> {
   ///   provided vertex. If an estimate is provided a faster _A*-Search_ is
   ///   performed, otherwise a _Dijkstra Search_.
   ///
-  Path<V, num>? shortestPath(
+  GraphPath<V, num>? shortestPath(
     V source,
     V target, {
     num Function(V source, V target)? edgeCost,
@@ -97,7 +97,7 @@ extension AlgorithmsGraphExtension<V, E> on Graph<V, E> {
   ///   paths to the same target are returned. The default is to not include
   ///   such alternatives.
   ///
-  Iterable<Path<V, num>> shortestPathAll(
+  Iterable<GraphPath<V, num>> shortestPathAll(
     V source, {
     Predicate1<V>? targetPredicate,
     num Function(V source, V target)? edgeCost,
@@ -328,7 +328,7 @@ extension AlgorithmsGraphExtension<V, E> on Graph<V, E> {
   /// {@macro more.graph.find_eulerian_path}
   ///
   /// If [circuit] is `true`, only an Eulerian circuit is searched for.
-  Path<V, E>? findEulerianPath({
+  GraphPath<V, E>? findEulerianPath({
     bool circuit = false,
     StorageStrategy<V>? vertexStrategy,
   }) => eulerian.findEulerianPath<V, E>(
@@ -370,7 +370,7 @@ extension AlgorithmsGraphExtension<V, E> on Graph<V, E> {
   /// {@macro more.graph.find_hamiltonian_path}
   ///
   /// If [circuit] is `true`, only a Hamiltonian circuit is searched for.
-  Path<V, E>? findHamiltonianPath({
+  GraphPath<V, E>? findHamiltonianPath({
     bool circuit = false,
     StorageStrategy<V>? vertexStrategy,
     int maxSteps = 50000,
@@ -914,7 +914,7 @@ extension AlgorithmsGraphExtension<V, E> on Graph<V, E> {
   );
 
   /// {@macro more.graph.tsp_heuristic}
-  Path<V, num>? tspHeuristic({
+  GraphPath<V, num>? tspHeuristic({
     num Function(V source, V target)? edgeCost,
     V? startVertex,
     StorageStrategy<V>? vertexStrategy,

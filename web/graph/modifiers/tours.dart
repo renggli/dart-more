@@ -72,7 +72,7 @@ abstract class _TourModifier extends GraphModifier {
   ModifierOutput renderTour({
     required Graph<String, num> graph,
     required AppState state,
-    required Path<String, num> tour,
+    required GraphPath<String, num> tour,
     required String overlayTitle,
     required String statusSummary,
     required String tableTitle,
@@ -347,7 +347,7 @@ class HamiltonianModifier extends _TourModifier {
     if (graph.vertices.isEmpty) {
       return const ModifierOutput(statusSummary: 'Graph is empty');
     }
-    Path<String, num>? tour;
+    GraphPath<String, num>? tour;
     var isTsp = false;
     final start =
         startVertex ??

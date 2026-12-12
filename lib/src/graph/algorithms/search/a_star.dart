@@ -9,7 +9,7 @@ import 'utils.dart';
 /// A-Star search algorithm.
 ///
 /// See https://en.wikipedia.org/wiki/A*_search_algorithm.
-Iterable<Path<V, num>> aStarSearch<V>({
+Iterable<GraphPath<V, num>> aStarSearch<V>({
   required Iterable<V> startVertices,
   required bool Function(V vertex) targetPredicate,
   required Iterable<V> Function(V vertex) successorsOf,

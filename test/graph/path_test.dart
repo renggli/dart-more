@@ -7,7 +7,7 @@ import 'test_utils.dart';
 void main() {
   group('path', () {
     test('fromVertices (without data)', () {
-      final path = Path<int, void>.fromVertices([1, 2, 3]);
+      final path = GraphPath<int, void>.fromVertices([1, 2, 3]);
       check(path.vertices).deepEquals([1, 2, 3]);
       check(path.values).deepEquals([null, null]);
       check(path.source).equals(1);
@@ -16,7 +16,7 @@ void main() {
       check(path.toString()).endsWith('(1 → 2 → 3)');
     });
     test('fromVertices (with data)', () {
-      final path = Path<String, int>.fromVertices(
+      final path = GraphPath<String, int>.fromVertices(
         ['a', 'b', 'c'],
         values: [2, 3],
       );
@@ -29,7 +29,7 @@ void main() {
       check(path.toString()).endsWith('(a → b → c, values: [2, 3], cost: 5)');
     });
     test('fromEdges (without data)', () {
-      final path = Path<int, void>.fromEdges(const [
+      final path = GraphPath<int, void>.fromEdges(const [
         Edge.directed(4, 5),
         Edge.undirected(5, 6),
       ]);
@@ -41,7 +41,7 @@ void main() {
       check(path.toString()).endsWith('(4 → 5 → 6)');
     });
     test('fromEdges (with data)', () {
-      final path = Path<String, int>.fromEdges(const [
+      final path = GraphPath<String, int>.fromEdges(const [
         Edge.undirected('x', 'y', value: 4),
         Edge.directed('y', 'z', value: 5),
       ]);
@@ -54,15 +54,19 @@ void main() {
       check(path.toString()).endsWith('(x → y → z, values: [4, 5], cost: 9)');
     });
     test('empty vertices or edges throws', () {
-      check(() => Path<int, void>.fromVertices([])).throws<ArgumentError>();
-      check(() => Path<int, void>.fromEdges([])).throws<ArgumentError>();
-      check(() => Path<int, int>.fromVertices([1, 2], values: [10, 20]))
+      check(() => GraphPath<int, void>.fromVertices([]))
+          .throws<ArgumentError>();
+      check(() => GraphPath<int, void>.fromEdges([])).throws<ArgumentError>();
+      check(() => GraphPath<int, int>.fromVertices([1, 2], values: [10, 20]))
           .throws<ArgumentError>();
     });
     test('long path', () {
       final vertices = ['a', 'b', 'c', 'd', 'e', 'f', 'g', 'h'];
       final values = [1, 2, 3, 4, 5, 6, 7];
-      final path = Path<String, int>.fromVertices(vertices, values: values);
+      final path = GraphPath<String, int>.fromVertices(
+        vertices,
+        values: values,
+      );
       check(path.vertices).deepEquals(vertices);
       check(path.values).deepEquals(values);
       check(path.source).equals('a');
@@ -82,9 +86,15 @@ void main() {
         'cost: 28)',
       );
     });
-    final a = Path<String, int>.fromVertices(['a', 'b', 'c'], values: [1, 2]);
-    final b = Path<String, int>.fromVertices(['a', 'b', 'd'], values: [2, 1]);
-    final c = Path<String, int>.fromEdges(const [
+    final a = GraphPath<String, int>.fromVertices(
+      ['a', 'b', 'c'],
+      values: [1, 2],
+    );
+    final b = GraphPath<String, int>.fromVertices(
+      ['a', 'b', 'd'],
+      values: [2, 1],
+    );
+    final c = GraphPath<String, int>.fromEdges(const [
       Edge.undirected('a', 'b', value: 1),
       Edge.undirected('b', 'c', value: 2),
     ]);

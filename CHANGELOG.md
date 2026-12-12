@@ -3,6 +3,7 @@
 ## 5.0.0 (Unpublished)
 
 - Graph library improvements and breaking changes:
+  - Rename `Path` to `GraphPath` to avoid conflicting with `dart:ui` and Flutter's `Path`.
   - Export standalone `bipartiteColoring`, `dominatingSet`, `hits`, `katzCentrality`, `stoerWagnerMinCut`, and `tspHeuristic` algorithms.
   - Return a named record `({authorities, hubs})` from `hits()` and `Graph.hits()` instead of a positional record (update destructuring to `final (:authorities, :hubs) = graph.hits();`).
   - Decouple standalone `kruskalSpanningTree` and `primSpanningTree` from `Graph` to accept iterables/callbacks and return `List<Edge<V, E>>` (use `graph.spanningTree(...)` for `Graph` instances).

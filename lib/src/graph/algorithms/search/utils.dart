@@ -15,7 +15,7 @@ abstract class SearchState<V, E> {
   List<(SearchState<V, E> state, E value)> get predecessors;
 }
 
-Path<V, E> createShortestPath<V, E>(
+GraphPath<V, E> createShortestPath<V, E>(
   SearchState<V, E> last, {
   Iterable<V> startVertices = const [],
   StorageStrategy<V>? vertexStrategy,
@@ -34,11 +34,11 @@ Path<V, E> createShortestPath<V, E>(
     values.addFirst(pred.$2);
     state = pred.$1;
   }
-  return Path<V, E>.fromVertices(vertices, values: values);
+  return GraphPath<V, E>.fromVertices(vertices, values: values);
 }
 
 @internal
-Iterable<Path<V, E>> createAllShortestPaths<V, E>(
+Iterable<GraphPath<V, E>> createAllShortestPaths<V, E>(
   SearchState<V, E> state, {
   Iterable<V> startVertices = const [],
   StorageStrategy<V>? vertexStrategy,
@@ -53,7 +53,7 @@ Iterable<Path<V, E>> createAllShortestPaths<V, E>(
     final (:state, :value, :index) = stack[top];
     if (state.predecessors.isEmpty || startSet.contains(state.vertex)) {
       final list = stack.sublist(0, top + 1).reversed;
-      yield Path<V, E>.fromVertices(
+      yield GraphPath<V, E>.fromVertices(
         list.map((step) => step.state.vertex),
         values: list.take(top).map((step) => step.value as E),
       );

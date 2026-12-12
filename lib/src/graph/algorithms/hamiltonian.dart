@@ -55,10 +55,10 @@ bool hasHamiltonianPath<V, E>({
 /// {@template more.graph.find_hamiltonian_path}
 /// Finds a Hamiltonian path or circuit in a graph.
 ///
-/// Returns a [Path] in traversal order (for a circuit, the start vertex is
+/// Returns a [GraphPath] in traversal order (for a circuit, the start vertex is
 /// repeated at the end), or `null` if no such path or circuit exists.
 /// {@endtemplate}
-Path<V, E>? findHamiltonianPath<V, E>({
+GraphPath<V, E>? findHamiltonianPath<V, E>({
   required Iterable<V> vertices,
   Iterable<Edge<V, E>> Function(V vertex)? outgoingEdgesOf,
   Iterable<V> Function(V vertex)? successorsOf,
@@ -87,9 +87,9 @@ Path<V, E>? findHamiltonianPath<V, E>({
 
   if (n == 1) {
     final v = vertexList.first;
-    if (!circuit) return Path<V, E>.fromVertices([v]);
+    if (!circuit) return GraphPath<V, E>.fromVertices([v]);
     final loop = getEdges(v).firstWhereOrNull((e) => e.target == v);
-    return loop != null ? Path<V, E>.fromEdges([loop]) : null;
+    return loop != null ? GraphPath<V, E>.fromEdges([loop]) : null;
   }
 
   if (n == 2) {
@@ -98,13 +98,13 @@ Path<V, E>? findHamiltonianPath<V, E>({
     final uToW = getEdges(u).firstWhereOrNull((e) => e.target == w);
     final wToU = getEdges(w).firstWhereOrNull((e) => e.target == u);
     if (!circuit) {
-      if (uToW != null) return Path<V, E>.fromEdges([uToW]);
-      if (wToU != null) return Path<V, E>.fromEdges([wToU]);
+      if (uToW != null) return GraphPath<V, E>.fromEdges([uToW]);
+      if (wToU != null) return GraphPath<V, E>.fromEdges([wToU]);
       return null;
     }
     if (isDirected) {
       if (uToW != null && wToU != null) {
-        return Path<V, E>.fromEdges([uToW, wToU]);
+        return GraphPath<V, E>.fromEdges([uToW, wToU]);
       }
       return null;
     }
@@ -177,7 +177,7 @@ Path<V, E>? findHamiltonianPath<V, E>({
         .firstWhere((e) => vertexStrategy!.equals(e.target, to));
     pathEdges.add(edge);
   }
-  return Path<V, E>.fromEdges(pathEdges);
+  return GraphPath<V, E>.fromEdges(pathEdges);
 }
 
 List<V>? _heldKarpBitmask<V>(

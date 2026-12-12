@@ -9,7 +9,7 @@ import 'utils.dart';
 /// Dijkstra's search algorithm.
 ///
 /// See https://en.wikipedia.org/wiki/Dijkstra%27s_algorithm.
-Iterable<Path<V, num>> dijkstraSearch<V>({
+Iterable<GraphPath<V, num>> dijkstraSearch<V>({
   required Iterable<V> startVertices,
   required bool Function(V vertex) targetPredicate,
   required Iterable<V> Function(V vertex) successorsOf,

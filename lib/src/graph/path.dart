@@ -11,7 +11,7 @@ import 'edge.dart';
 /// A [path](https://en.wikipedia.org/wiki/Glossary_of_graph_theory#path)
 /// within a graph connects a series of [vertices] through their respective
 /// [edges] and [values].
-class Path<V, E> with ToStringPrinter {
+class GraphPath<V, E> with ToStringPrinter {
   /// Constructs a path from an iterable of vertices and corresponding values.
   factory fromVertices(Iterable<V> vertices, {Iterable<E>? values}) {
     final list = vertices.toList(growable: false);
@@ -30,7 +30,7 @@ class Path<V, E> with ToStringPrinter {
         'Expected ${list.length - 1} values, got ${valueList.length}',
       );
     }
-    return Path._(
+    return GraphPath._(
       vertices: list,
       values:
           valueList ??
@@ -50,7 +50,7 @@ class Path<V, E> with ToStringPrinter {
         'Path must contain at least one edge',
       );
     }
-    return Path._(
+    return GraphPath._(
       vertices: [list.first.source, ...list.map((edge) => edge.target)],
       values: list.map((edge) => edge.value),
     );
@@ -85,7 +85,7 @@ class Path<V, E> with ToStringPrinter {
   @override
   bool operator ==(Object other) =>
       identical(this, other) ||
-      (other is Path<V, E> &&
+      (other is GraphPath<V, E> &&
           vertices.length == other.vertices.length &&
           ListEquality<V>().equals(vertices, other.vertices) &&
           ListEquality<E>().equals(values, other.values));
@@ -116,14 +116,14 @@ class Path<V, E> with ToStringPrinter {
       omitPredicate: (values) => values.every((each) => each == null),
     )
     ..addValue(
-      this is Path<V, num> ? (this as Path<V, num>).cost : null,
+      this is GraphPath<V, num> ? (this as GraphPath<V, num>).cost : null,
       name: 'cost',
       omitNull: true,
     );
 }
 
-/// Extension on [Path] where edge values are numbers.
-extension NumericPathExtension<V> on Path<V, num> {
+/// Extension on [GraphPath] where edge values are numbers.
+extension NumericPathExtension<V> on GraphPath<V, num> {
   /// Computes the sum of all values along the edges of this path.
   num get cost => values.fold(0, (a, b) => a + b);
 }

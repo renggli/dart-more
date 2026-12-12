@@ -9,7 +9,7 @@ import '../strategy.dart';
 ///
 /// See https://en.wikipedia.org/wiki/2-opt.
 /// {@endtemplate}
-Path<V, num>? tspHeuristic<V>({
+GraphPath<V, num>? tspHeuristic<V>({
   required Iterable<V> vertices,
   required num Function(V source, V target) edgeCost,
   V? startVertex,
@@ -84,5 +84,5 @@ Path<V, num>? tspHeuristic<V>({
     final v = tour[i + 1];
     edges.add(Edge.directed(u, v, value: edgeCost(u, v)));
   }
-  return Path.fromEdges(edges);
+  return GraphPath.fromEdges(edges);
 }

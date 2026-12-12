@@ -106,7 +106,7 @@ final class FloydWarshall<V> {
 
   /// Returns the path between [source] and [target]. Returns `null`, if
   /// there is no such path.
-  Path<V, num>? path(V source, V target) {
+  GraphPath<V, num>? path(V source, V target) {
     final vertices = [source];
     final values = <num>[];
     V? current = source;
@@ -116,14 +116,14 @@ final class FloydWarshall<V> {
       values.add(_edgeCost(vertices.last, current));
       vertices.add(current);
     }
-    return Path<V, num>.fromVertices(vertices, values: values);
+    return GraphPath<V, num>.fromVertices(vertices, values: values);
   }
 
   /// Returns all paths between all vertices.
   ///
   /// If [sourceVertices] and/or [targetVertices] are specified, only paths
   /// between those vertices are returned.
-  Iterable<Path<V, num>> allPaths({
+  Iterable<GraphPath<V, num>> allPaths({
     Iterable<V>? sourceVertices,
     Iterable<V>? targetVertices,
   }) sync* {

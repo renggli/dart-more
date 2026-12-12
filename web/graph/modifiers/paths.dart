@@ -157,7 +157,7 @@ class ShortestPathModifier extends GraphModifier {
       );
     }
 
-    Path<String, num>? path;
+    GraphPath<String, num>? path;
     final num Function(String, String)? weightedCost = state.isWeighted
         ? null
         : (String u, String v) => 1;
@@ -240,7 +240,7 @@ class ShortestPathModifier extends GraphModifier {
               );
             }
             if (edges.isNotEmpty) {
-              path = Path.fromEdges(edges);
+              path = GraphPath.fromEdges(edges);
             }
           }
         case ShortestPathAlgorithm.dijkstra:
@@ -264,7 +264,7 @@ class ShortestPathModifier extends GraphModifier {
       return ModifierOutput(statusSummary: 'No path found ($src → $tgt)');
     }
 
-    var allPaths = <Path<String, num>>[];
+    var allPaths = <GraphPath<String, num>>[];
     if (findAll) {
       try {
         allPaths = graph

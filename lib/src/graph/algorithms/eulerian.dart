@@ -61,7 +61,7 @@ bool hasEulerianPath<V, E>({
 ///
 /// Returns `null` if no Eulerian path or circuit exists.
 /// {@endtemplate}
-Path<V, E>? findEulerianPath<V, E>({
+GraphPath<V, E>? findEulerianPath<V, E>({
   required Iterable<V> vertices,
   required Iterable<Edge<V, E>> Function(V vertex) outgoingEdgesOf,
   required bool isDirected,
@@ -156,7 +156,7 @@ Path<V, E>? findEulerianPath<V, E>({
   // If all vertices have degree 0:
   if (startVertex == null) {
     if (vertexList.length == 1) {
-      return Path<V, E>.fromVertices([vertexList.first]);
+      return GraphPath<V, E>.fromVertices([vertexList.first]);
     }
     return null;
   }
@@ -198,7 +198,7 @@ Path<V, E>? findEulerianPath<V, E>({
       return null;
     }
 
-    return Path<V, E>.fromEdges(pathEdges.reversed);
+    return GraphPath<V, E>.fromEdges(pathEdges.reversed);
   } else {
     // For undirected graphs, canonicalize edges so each undirected edge has a unique ID.
     final remainingEdges = vertexStrategy.createMap<List<(int, Edge<V, E>)>>();
@@ -253,6 +253,6 @@ Path<V, E>? findEulerianPath<V, E>({
       return null;
     }
 
-    return Path<V, E>.fromEdges(pathEdges.reversed);
+    return GraphPath<V, E>.fromEdges(pathEdges.reversed);
   }
 }

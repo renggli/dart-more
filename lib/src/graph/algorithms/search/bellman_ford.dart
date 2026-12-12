@@ -10,7 +10,7 @@ import 'utils.dart';
 /// Handles graphs with negative edge weights.
 ///
 /// See https://en.wikipedia.org/wiki/Bellman%E2%80%93Ford_algorithm.
-Iterable<Path<V, num>> bellmanFordSearch<V>({
+Iterable<GraphPath<V, num>> bellmanFordSearch<V>({
   required Iterable<V> startVertices,
   required bool Function(V vertex) targetPredicate,
   required Iterable<V> Function(V vertex) successorsOf,
