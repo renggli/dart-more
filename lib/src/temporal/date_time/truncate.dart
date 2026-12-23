@@ -29,7 +29,15 @@ extension TruncateToDateTimeExtension on DateTime {
       case TimeUnit.day:
         return create(year, month, day);
       case TimeUnit.hour:
-        return create(year, month, day, hour);
+        // Subtract, so that an hour repeated by a DST change is preserved.
+        return subtract(
+          Duration(
+            minutes: minute,
+            seconds: second,
+            milliseconds: millisecond,
+            microseconds: microsecond,
+          ),
+        );
       case TimeUnit.minute:
         return subtract(
           Duration(
