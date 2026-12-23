@@ -52,6 +52,12 @@ void main() {
       final truncated = date.truncateTo(TimeUnit.hour);
       check(truncated).equals(DateTime(1980, DateTime.june, 11, 12));
     });
+    test('hour repeated by a DST change', () {
+      // In Europe/London 01:30 UTC is the second time the clock shows 01:30.
+      final date = DateTime.utc(2026, 10, 25, 1, 30).toLocal();
+      final truncated = date.truncateTo(TimeUnit.hour);
+      check(date.difference(truncated)).equals(Duration(minutes: date.minute));
+    });
     test('minute', () {
       final truncated = date.truncateTo(TimeUnit.minute);
       check(truncated).equals(DateTime(1980, DateTime.june, 11, 12, 34));
