@@ -3,9 +3,12 @@
 .dart_tool/
 .DS_Store
 .idea/
-.packages
-.pub/
 .opencode/
-*.iml
-pubspec.lock
+.vscode/
 *.dart.js*
+*.iml
+build/
+coverage/
+doc/api/
+pubspec.lock
+pubspec_overrides.yaml
