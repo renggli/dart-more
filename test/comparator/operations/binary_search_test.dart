@@ -162,16 +162,21 @@ void main() {
           .equals(5);
     });
     test('invalid range', () {
+      // Use closures to avoid a dart2wasm issue with named arguments on
+      // extension method tear-offs.
       for (final search in [
-        naturalCompare.binarySearch,
-        naturalCompare.binarySearchLower,
-        naturalCompare.binarySearchUpper,
+        (int? start, int? end) =>
+            naturalCompare.binarySearch(list, 5, start: start, end: end),
+        (int? start, int? end) =>
+            naturalCompare.binarySearchLower(list, 5, start: start, end: end),
+        (int? start, int? end) =>
+            naturalCompare.binarySearchUpper(list, 5, start: start, end: end),
       ]) {
-        check(() => search(list, 5, start: -1)).throws<RangeError>();
-        check(() => search(list, 5, end: 7)).throws<RangeError>();
-        check(() => search(list, 5, start: 4, end: 2)).throws<RangeError>();
-        check(() => search(list, 5, start: -1, end: -1)).throws<RangeError>();
-        check(() => search(list, 5, start: 10, end: 10)).throws<RangeError>();
+        check(() => search(-1, null)).throws<RangeError>();
+        check(() => search(null, 7)).throws<RangeError>();
+        check(() => search(4, 2)).throws<RangeError>();
+        check(() => search(-1, -1)).throws<RangeError>();
+        check(() => search(10, 10)).throws<RangeError>();
       }
     });
   });
