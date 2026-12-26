@@ -148,6 +148,19 @@ void main() {
       check(() => date.periodical(TimeUnit.day, step: 0))
           .throws<ArgumentError>();
     });
+    test('equal sub-day steps across a DST change', () {
+      // In Europe/London the clock skips 01:00 to 02:00 on this day.
+      final start = DateTime(2026, DateTime.march, 29);
+      for (final unit in [TimeUnit.hour, TimeUnit.minute]) {
+        final items = start.periodical(unit, step: 30).take(5).toList();
+        final step = items[1].difference(items[0]);
+        for (var i = 1; i < items.length; i++) {
+          check(items[i].difference(items[i - 1])).equals(step);
+        }
+      }
+      final hours = start.periodical(TimeUnit.hour).take(4).toList();
+      check(hours.last.difference(start)).equals(const Duration(hours: 3));
+    });
     test('isUtc preserved', () {
       final utcDate = DateTime.utc(1980, 6, 11, 12, 34, 56, 78, 90);
       for (final unit in TimeUnit.values) {

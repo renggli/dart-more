@@ -146,70 +146,32 @@ extension PeriodicalDateTimeExtension on DateTime {
           ),
         );
       case TimeUnit.hour:
-        return iterate(0, (i) => i + 1).map(
-          (i) => create(
-            year,
-            month,
-            day,
-            hour + step * i,
-            minute,
-            second,
-            millisecond,
-            microsecond,
-          ),
-        );
+        // Add a duration, building from wall-clock fields would repeat or skip
+        // times around daylight saving time changes.
+        return iterate(
+          0,
+          (i) => i + 1,
+        ).map((i) => add(Duration(hours: step * i)));
       case TimeUnit.minute:
-        return iterate(0, (i) => i + 1).map(
-          (i) => create(
-            year,
-            month,
-            day,
-            hour,
-            minute + step * i,
-            second,
-            millisecond,
-            microsecond,
-          ),
-        );
+        return iterate(
+          0,
+          (i) => i + 1,
+        ).map((i) => add(Duration(minutes: step * i)));
       case TimeUnit.second:
-        return iterate(0, (i) => i + 1).map(
-          (i) => create(
-            year,
-            month,
-            day,
-            hour,
-            minute,
-            second + step * i,
-            millisecond,
-            microsecond,
-          ),
-        );
+        return iterate(
+          0,
+          (i) => i + 1,
+        ).map((i) => add(Duration(seconds: step * i)));
       case TimeUnit.millisecond:
-        return iterate(0, (i) => i + 1).map(
-          (i) => create(
-            year,
-            month,
-            day,
-            hour,
-            minute,
-            second,
-            millisecond + step * i,
-            microsecond,
-          ),
-        );
+        return iterate(
+          0,
+          (i) => i + 1,
+        ).map((i) => add(Duration(milliseconds: step * i)));
       case TimeUnit.microsecond:
-        return iterate(0, (i) => i + 1).map(
-          (i) => create(
-            year,
-            month,
-            day,
-            hour,
-            minute,
-            second,
-            millisecond,
-            microsecond + step * i,
-          ),
-        );
+        return iterate(
+          0,
+          (i) => i + 1,
+        ).map((i) => add(Duration(microseconds: step * i)));
     }
   }
 }
